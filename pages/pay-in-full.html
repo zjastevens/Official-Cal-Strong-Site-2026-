@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay-in-Full Deal V5 - California Strong Athletics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--black:#0a0a0a;
+--dark:#111;
+--dark2:#181818;
+--green:#2d8c3c;
+--green-bright:#3aab4a;
+--white:#f0f0f0;
+--gray:#888;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Barlow',sans-serif;
+background:var(--black);
+color:var(--white);
+padding:40px 20px;
+line-height:1.6;
+}
+.container{max-width:1400px;margin:0 auto}
+
+.pif-hero{
+background:linear-gradient(135deg,#1a2a1a,#0d1d0d);
+border:3px solid var(--green-bright);
+border-radius:20px;
+padding:60px 40px;
+text-align:center;
+position:relative;
+overflow:hidden;
+margin-bottom:60px;
+}
+.pif-hero::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:6px;
+background:linear-gradient(90deg,transparent,var(--green-bright),transparent);
+}
+.hero-logo{
+width:80px;
+height:80px;
+background:var(--black);
+border:3px solid var(--green-bright);
+border-radius:50%;
+margin:0 auto 20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+font-family:'Bebas Neue',sans-serif;
+line-height:1;
+text-decoration:none;
+transition:transform .2s,box-shadow .2s;
+}
+.hero-logo:hover{transform:scale(1.06);box-shadow:0 0 24px rgba(58,171,74,.4);}
+.pif-back{
+display:inline-flex;
+align-items:center;
+gap:8px;
+margin:0 0 24px;
+padding:10px 18px;
+border:1px solid var(--green-bright);
+border-radius:30px;
+color:var(--green-bright);
+text-decoration:none;
+font-size:.85rem;
+font-weight:bold;
+letter-spacing:1px;
+transition:background .2s,color .2s;
+}
+.pif-back:hover{background:var(--green-bright);color:var(--black);}
+.hero-logo .brand{
+font-size:1rem;
+font-weight:bold;
+color:var(--white);
+}
+.hero-logo .sub{
+font-size:0.6rem;
+color:var(--green-bright);
+}
+.pif-badge{
+display:inline-block;
+background:var(--green-bright);
+color:var(--black);
+padding:10px 30px;
+border-radius:30px;
+font-family:'Bebas Neue',sans-serif;
+font-size:1rem;
+font-weight:bold;
+text-transform:uppercase;
+letter-spacing:3px;
+margin-bottom:24px;
+}
+.pif-title{
+font-family:'Bebas Neue',sans-serif;
+font-size:3.5rem;
+letter-spacing:4px;
+margin-bottom:16px;
+color:var(--white);
+}
+.pif-subtitle{
+font-size:1.4rem;
+color:var(--green-bright);
+margin-bottom:40px;
+font-weight:600;
+}
+
+.program-section{
+margin-bottom:60px;
+}
+.program-title{
+font-family:'Bebas Neue',sans-serif;
+font-size:2rem;
+letter-spacing:3px;
+color:var(--white);
+text-align:center;
+margin-bottom:30px;
+padding-bottom:12px;
+border-bottom:2px solid rgba(45,140,60,.2);
+}
+.comparison-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+margin-bottom:40px;
+}
+.comparison-card{
+background:var(--dark2);
+border:2px solid rgba(255,255,255,.08);
+border-radius:16px;
+padding:32px 24px;
+text-align:center;
+transition:all .3s;
+position:relative;
+cursor:pointer;
+z-index:1;
+}
+.comparison-card:hover{
+transform:translateY(-6px);
+border-color:rgba(45,140,60,.5);
+background:rgba(45,140,60,.05);
+z-index:1000;
+}
+.card-tier{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.5rem;
+letter-spacing:2px;
+color:var(--green-bright);
+margin-bottom:24px;
+}
+.payment-comparison{
+margin-bottom:24px;
+}
+.payment-row{
+display:flex;
+justify-content:space-between;
+align-items:baseline;
+margin-bottom:12px;
+}
+.payment-label{
+font-size:0.9rem;
+color:var(--gray);
+text-transform:uppercase;
+letter-spacing:1px;
+}
+.payment-amount{
+font-family:'Bebas Neue',sans-serif;
+font-size:2.2rem;
+letter-spacing:1px;
+display:flex;
+align-items:baseline;
+gap:4px;
+}
+.payment-amount .per-month{
+font-size:0.95rem;
+color:var(--gray);
+font-family:'Barlow',sans-serif;
+}
+.payment-old{
+color:#666;
+text-decoration:line-through;
+}
+.payment-new{
+color:var(--green-bright);
+}
+.divider{
+border-top:1px dashed rgba(255,255,255,.15);
+margin:16px 0;
+}
+.savings-badge{
+background:rgba(45,140,60,.15);
+border:2px solid var(--green-bright);
+border-radius:8px;
+padding:12px 20px;
+display:inline-block;
+}
+.savings-amount{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.3rem;
+color:var(--green-bright);
+letter-spacing:1px;
+}
+
+/* Hover tooltip */
+.tier-details{
+position:absolute;
+top:100%;
+left:50%;
+transform:translateX(-50%) translateY(10px);
+width:calc(100% - 40px);
+min-width:280px;
+max-width:350px;
+background:rgba(10,10,10,.98);
+border:2px solid var(--green-bright);
+border-radius:12px;
+padding:20px;
+z-index:2000;
+opacity:0;
+visibility:hidden;
+transition:all .3s;
+margin-top:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.5);
+pointer-events:none;
+}
+.comparison-card:hover .tier-details{
+opacity:1;
+visibility:visible;
+transform:translateX(-50%) translateY(0);
+}
+.tier-details h4{
+font-family:'Bebas Neue',sans-serif;
+font-size:1rem;
+letter-spacing:2px;
+color:var(--green-bright);
+margin-bottom:12px;
+text-align:left;
+}
+.tier-details ul{
+list-style:none;
+padding:0;
+text-align:left;
+}
+.tier-details li{
+font-size:0.85rem;
+color:var(--gray);
+margin-bottom:8px;
+padding-left:20px;
+position:relative;
+line-height:1.4;
+}
+.tier-details li::before{
+content:'✓';
+position:absolute;
+left:0;
+color:var(--green-bright);
+font-weight:bold;
+}
+
+.benefits-section{
+margin:60px 0;
+background:rgba(45,140,60,.03);
+border:1px solid rgba(45,140,60,.15);
+border-radius:16px;
+padding:50px 40px;
+}
+.benefits-header{
+text-align:center;
+margin-bottom:40px;
+}
+.benefits-header h3{
+font-family:'Bebas Neue',sans-serif;
+font-size:2rem;
+letter-spacing:3px;
+color:var(--white);
+margin-bottom:8px;
+}
+.benefits-header p{
+color:var(--gray);
+font-size:1rem;
+}
+.benefits-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+margin-top:30px;
+}
+.benefit-card{
+background:var(--dark2);
+border:1px solid rgba(45,140,60,.2);
+border-radius:12px;
+padding:28px;
+text-align:center;
+transition:all .3s;
+}
+.benefit-card:hover{
+background:rgba(45,140,60,.08);
+transform:translateY(-4px);
+border-color:var(--green-bright);
+}
+.benefit-icon{
+width:60px;
+height:60px;
+margin:0 auto 20px;
+background:rgba(45,140,60,.15);
+border:2px solid var(--green);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Bebas Neue',sans-serif;
+font-size:1.8rem;
+color:var(--green-bright);
+font-weight:bold;
+}
+.benefit-title{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.3rem;
+letter-spacing:2px;
+color:var(--green-bright);
+margin-bottom:10px;
+}
+.benefit-desc{
+font-size:0.95rem;
+color:var(--gray);
+line-height:1.6;
+}
+
+.cta-section{
+text-align:center;
+margin:50px 0;
+}
+.pif-cta{
+background:var(--green-bright);
+color:var(--black);
+padding:20px 60px;
+border-radius:12px;
+font-family:'Bebas Neue',sans-serif;
+font-size:1.5rem;
+font-weight:bold;
+text-transform:uppercase;
+letter-spacing:3px;
+border:none;
+cursor:pointer;
+transition:all .3s;
+display:inline-block;
+text-decoration:none;
+}
+.pif-cta:hover{
+background:#4CAF50;
+transform:translateY(-3px);
+box-shadow:0 12px 30px rgba(45,140,60,0.4);
+}
+
+.fine-print{
+text-align:center;
+font-size:0.9rem;
+color:var(--gray);
+font-style:italic;
+margin-top:40px;
+padding-top:30px;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+.hover-hint{
+text-align:center;
+font-size:0.85rem;
+color:var(--gray);
+margin-top:-20px;
+margin-bottom:40px;
+font-style:italic;
+}
+
+/* Atlas Animation */
+.atlas-animation{
+position:fixed;
+bottom:0;
+left:20px;
+width:200px;
+height:200px;
+z-index:500;
+pointer-events:none;
+}
+.atlas-animation video{
+width:100%;
+height:100%;
+object-fit:contain;
+mix-blend-mode:screen;
+filter:contrast(1.2) brightness(1.1);
+}
+
+@media(max-width:1300px){
+.tier-details{
+left:auto;
+right:auto;
+transform:translateY(10px);
+margin-left:20px;
+margin-right:20px;
+width:calc(100% - 40px);
+}
+.comparison-card:hover .tier-details{
+transform:translateY(0);
+}
+}
+@media(max-width:1100px){
+.comparison-grid{grid-template-columns:1fr;gap:30px;max-width:500px;margin-left:auto;margin-right:auto}
+.benefits-grid{grid-template-columns:1fr}
+.pif-title{font-size:2.5rem}
+.comparison-card{
+padding:28px 20px;
+}
+.tier-details{
+position:static;
+transform:none;
+opacity:0;
+visibility:hidden;
+margin-top:15px;
+width:100%;
+padding:16px;
+border-width:1px;
+transition:all .2s;
+max-height:0;
+overflow:hidden;
+}
+.comparison-card.expanded .tier-details{
+opacity:1;
+visibility:visible;
+max-height:300px;
+}
+.card-tier::after{
+content:' ▼';
+font-size:0.8rem;
+color:var(--gray);
+}
+.comparison-card.expanded .card-tier::after{
+content:' ▲';
+}
+.tier-details h4{
+font-size:0.9rem;
+margin-bottom:10px;
+}
+.tier-details li{
+font-size:0.8rem;
+margin-bottom:6px;
+}
+.benefits-section{
+padding:30px 20px;
+}
+.atlas-animation{
+width:140px;
+height:140px;
+left:10px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<a href="/" class="pif-back">← Back to Home</a>
+
+<div class="pif-hero">
+<a href="/" class="hero-logo" aria-label="Back to home">
+<div class="brand">CAL</div>
+<div class="brand">STRONG</div>
+<div class="sub">ATHLETICS</div>
+</a>
+<div class="pif-badge">Limited Time Offer</div>
+<h1 class="pif-title">PAY-IN-FULL DISCOUNT</h1>
+<p class="pif-subtitle">Would you rather pay full price... or save big?</p>
+</div>
+
+<div class="hover-hint" id="hoverHint">Hover over any tier to see what's included</div>
+
+<script>
+if (window.innerWidth <= 1100) {
+  document.getElementById('hoverHint').textContent = 'Tap any tier to see what\'s included';
+}
+</script>
+
+<!-- KINDERGYM COMPARISONS -->
+<div class="program-section">
+<h2 class="program-title">KinderGym (Ages 2.5-5.5)</h2>
+<div class="comparison-grid">
+<!-- Kick Off -->
+<div class="comparison-card">
+<div class="card-tier">KICK OFF</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$125</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$94</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $31/month</div>
+</div>
+<div class="tier-details">
+<h4>Kick Off Includes:</h4>
+<ul>
+<li>1 class per week</li>
+<li>Early bird pricing on events</li>
+<li>1 bonus class/mo</li>
+</ul>
+</div>
+</div>
+
+<!-- Platinum -->
+<div class="comparison-card">
+<div class="card-tier">PLATINUM</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$165</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$124</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $41/month</div>
+</div>
+<div class="tier-details">
+<h4>Platinum Includes:</h4>
+<ul>
+<li>2 classes per week</li>
+<li>2 bonus classes/mo</li>
+<li>Quarterly evaluation</li>
+<li>Personalized skill tree</li>
+<li>10% off camps, parties and events</li>
+</ul>
+</div>
+</div>
+
+<!-- Ultimate -->
+<div class="comparison-card">
+<div class="card-tier">ULTIMATE</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$199</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$149</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $50/month</div>
+</div>
+<div class="tier-details">
+<h4>Ultimate Includes:</h4>
+<ul>
+<li>3 classes per week</li>
+<li>2 bonus classes/mo</li>
+<li>20% off gear</li>
+<li>25% off camps and birthday parties</li>
+<li>50% off events</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SAG/TUMBLING (Rec 1-2) COMPARISONS -->
+<div class="program-section">
+<h2 class="program-title">School Age Gymnastics & Tumbling (Rec 1-2)</h2>
+<div class="comparison-grid">
+<!-- Kick Off -->
+<div class="comparison-card">
+<div class="card-tier">KICK OFF</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$145</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$109</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $36/month</div>
+</div>
+<div class="tier-details">
+<h4>Kick Off Includes:</h4>
+<ul>
+<li>1 class per week</li>
+<li>Early bird pricing on events</li>
+<li>1 bonus class/mo</li>
+</ul>
+</div>
+</div>
+
+<!-- Platinum -->
+<div class="comparison-card">
+<div class="card-tier">PLATINUM</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$185</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$139</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $46/month</div>
+</div>
+<div class="tier-details">
+<h4>Platinum Includes:</h4>
+<ul>
+<li>2 classes per week</li>
+<li>2 bonus classes/mo</li>
+<li>Quarterly evaluation</li>
+<li>Personalized skill tree</li>
+<li>10% off gear, events, camps & parties</li>
+</ul>
+</div>
+</div>
+
+<!-- Ultimate -->
+<div class="comparison-card">
+<div class="card-tier">ULTIMATE</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$199</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$149</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $50/month</div>
+</div>
+<div class="tier-details">
+<h4>Ultimate Includes:</h4>
+<ul>
+<li>3 classes per week</li>
+<li>2 bonus classes/mo</li>
+<li>20% off CSA gear</li>
+<li>25% off camps and parties</li>
+<li>50% off events</li>
+<li>Q-eval + skill tree</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SAG LEVEL 3+ COMPARISONS -->
+<div class="program-section">
+<h2 class="program-title">School Age Gymnastics Level 3+ (Boys & Girls)</h2>
+<div class="comparison-grid">
+<!-- Kick Off -->
+<div class="comparison-card">
+<div class="card-tier">KICK OFF</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$170</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$128</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $42/month</div>
+</div>
+<div class="tier-details">
+<h4>Kick Off Includes:</h4>
+<ul>
+<li>1 class per week</li>
+<li>Early bird pricing on events</li>
+<li>1 bonus class/mo</li>
+</ul>
+</div>
+</div>
+
+<!-- Platinum -->
+<div class="comparison-card">
+<div class="card-tier">PLATINUM</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$199</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$149</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $50/month</div>
+</div>
+<div class="tier-details">
+<h4>Platinum Includes:</h4>
+<ul>
+<li>2 classes per week</li>
+<li>2 bonus classes/mo</li>
+<li>Quarterly evaluation</li>
+<li>Personalized skill tree</li>
+<li>10% off gear, events, camps & parties</li>
+</ul>
+</div>
+</div>
+
+<!-- Ultimate -->
+<div class="comparison-card">
+<div class="card-tier">ULTIMATE</div>
+<div class="payment-comparison">
+<div class="payment-row">
+<span class="payment-label">Monthly</span>
+<span class="payment-amount payment-old"><span>$225</span><span class="per-month">/month</span></span>
+</div>
+<div class="divider"></div>
+<div class="payment-row">
+<span class="payment-label">Pay-in-Full</span>
+<span class="payment-amount payment-new"><span>$169</span><span class="per-month">/month</span></span>
+</div>
+</div>
+<div class="savings-badge">
+<div class="savings-amount">Save $56/month</div>
+</div>
+<div class="tier-details">
+<h4>Ultimate Includes:</h4>
+<ul>
+<li>3 classes per week</li>
+<li>2 bonus classes/mo</li>
+<li>20% off CSA gear</li>
+<li>25% off camps and parties</li>
+<li>50% off events</li>
+<li>Q-eval + skill tree</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BENEFITS -->
+<div class="benefits-section">
+<div class="benefits-header">
+<h3>What's Included with Pay-in-Full</h3>
+<p>Every pay-in-full enrollment includes these exclusive benefits</p>
+</div>
+<div class="benefits-grid">
+<div class="benefit-card">
+<div class="benefit-icon">+3</div>
+<div class="benefit-title">3 Months Free</div>
+<div class="benefit-desc">Pay for 9 months upfront, train for a full year (12 months total)</div>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">$75</div>
+<div class="benefit-title">Fee Waived</div>
+<div class="benefit-desc">Annual insurance fee completely waived with pay-in-full</div>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">CS</div>
+<div class="benefit-title">Bonus Gear</div>
+<div class="benefit-desc">Free Cal Strong branded apparel included with purchase</div>
+</div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+<a href="https://portal.iclasspro.com/csagymnastics/products" class="pif-cta">Enroll Now & Save</a>
+</div>
+
+<!-- FINE PRINT -->
+<div class="fine-print">
+Pay-in-full discount applies to all membership tiers. One-time payment required at enrollment.<br>
+Contact us at (925) 826-5690 or info@californiastrongathletics.com for details.
+</div>
+
+</div>
+
+<script>
+// Mobile expand/collapse for tier details
+if (window.innerWidth <= 1100) {
+  document.querySelectorAll('.comparison-card').forEach(card => {
+    card.addEventListener('click', function() {
+      // Close all other cards
+      document.querySelectorAll('.comparison-card').forEach(c => {
+        if (c !== card) c.classList.remove('expanded');
+      });
+      // Toggle this card
+      this.classList.toggle('expanded');
+    });
+  });
+}
+</script>
+
+
+<!-- Atlas helper bot (shared) -->
+<script src="../js/atlas-widget.js" defer></script>
+</body>
+</html>

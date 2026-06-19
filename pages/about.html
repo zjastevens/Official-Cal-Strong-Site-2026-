@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn why 100+ families choose Cal Strong Athletics in Concord, CA. Children first, sports second. Meet our USAG coaches & read our story!">
+<title>About Us | California Strong Athletics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--dark:#111;--dark2:#181818;--green:#2d8c3c;--green-bright:#3aab4a;--green-dark:#1e6b2a;--green-glow:rgba(45,140,60,.15);--white:#f0f0f0;--gray:#888;--gray-light:#bbb;--gray-dark:#444}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.7}
+.reveal{opacity:0;transform:translateY(60px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+
+/* Navigation */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0);backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:all .4s}
+.nav.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(20px);border-bottom-color:rgba(45,140,60,.1)}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo svg{width:40px;height:40px}
+.nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--white);line-height:1.1}
+.nav-logo-text span{color:var(--green-bright);font-size:.7rem;letter-spacing:2px;display:block}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--green);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.dropdown{position:relative}
+.dropdown-menu{position:absolute;top:100%;left:0;background:var(--dark);border:1px solid rgba(45,140,60,.2);border-radius:8px;padding:12px 0;min-width:200px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s;list-style:none;margin-top:10px}
+.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-menu li{padding:0}
+.dropdown-menu a{display:block;padding:10px 20px;font-size:.8rem;letter-spacing:1px;color:var(--gray)}
+.dropdown-menu a:hover{color:var(--green-bright);background:rgba(45,140,60,.05)}
+.dropdown-menu a::after{display:none}
+.nav-cta{background:var(--green)!important;color:white!important;padding:10px 22px;border-radius:8px;font-weight:700!important;transition:all .25s!important;white-space:nowrap}
+.nav-cta:hover{background:var(--green-bright)!important;transform:translateY(-1px)}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+
+/* Hero */
+.hero{position:relative;min-height:50vh;display:flex;align-items:center;justify-content:center;padding:140px 40px 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(45,140,60,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 30%,rgba(45,140,60,.05) 0%,transparent 50%),linear-gradient(180deg,var(--black),#0d120d,var(--black))}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(45,140,60,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(45,140,60,.03) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 50% 50%,black 20%,transparent 70%);animation:grid-drift 20s linear infinite}
+@keyframes grid-drift{from{background-position:0 0}to{background-position:80px 80px}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,8vw,5rem);letter-spacing:6px;line-height:1;margin-bottom:20px}
+.hero-subtitle{font-size:1.15rem;color:var(--gray);max-width:620px;margin:0 auto;line-height:1.7}
+
+/* Container & Sections */
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+section{padding:100px 40px}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:3px;line-height:1;margin-bottom:20px}
+.section-desc{color:var(--gray);font-size:1.05rem;line-height:1.7;max-width:620px}
+
+/* Content */
+.content-section{background:var(--dark);padding:80px 40px}
+.content-main{max-width:800px;margin:0 auto}
+.lead{font-size:1.25rem;color:var(--gray-light);line-height:1.8;margin-bottom:24px}
+.content-main h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:3px;margin:40px 0 20px;color:var(--white)}
+.content-main h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin:32px 0 16px;color:var(--green-bright)}
+.content-main p{color:var(--gray-light);font-size:1rem;line-height:1.8;margin-bottom:20px}
+.content-main strong{color:var(--white)}
+
+/* Quote Block */
+.quote-block{background:var(--dark2);border-left:4px solid var(--green);padding:30px 40px;margin:40px 0;border-radius:12px}
+.quote-block blockquote{font-size:1.15rem;font-style:italic;color:var(--gray-light);line-height:1.8;margin-bottom:16px}
+.quote-block cite{font-size:.9rem;color:var(--gray);font-style:normal}
+
+/* Values List */
+.values-list{list-style:none;margin:30px 0}
+.values-list li{background:var(--dark2);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:20px;margin-bottom:16px;transition:all .3s}
+.values-list li:hover{border-color:rgba(45,140,60,.2);transform:translateX(8px)}
+.values-list strong{color:var(--green-bright);font-size:1.1rem}
+
+/* Stats Row */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:40px 0}
+.stat-box{background:var(--dark2);border:1px solid rgba(45,140,60,.15);border-radius:16px;padding:30px;text-align:center;transition:all .3s}
+.stat-box:hover{transform:translateY(-4px);border-color:var(--green)}
+.stat-number{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--green-bright);line-height:1}
+.stat-label{font-size:.9rem;color:var(--gray);margin-top:8px;letter-spacing:1px}
+
+/* CTA Box */
+.cta-box-inline{background:linear-gradient(135deg,#1e6b2a,#2d8c3c);padding:50px;border-radius:20px;text-align:center;margin:60px 0;color:white}
+.cta-box-inline h3{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:3px;margin-bottom:16px;color:white}
+.cta-box-inline p{font-size:1.1rem;margin-bottom:30px;opacity:.95}
+.btn{padding:16px 36px;border-radius:12px;font-family:'Barlow',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all .3s;display:inline-flex;align-items:center;gap:10px}
+.btn-primary{background:white;color:var(--green-dark);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.btn-primary:hover{background:var(--white);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.btn-secondary{background:transparent;color:white;border:2px solid rgba(255,255,255,.3)}
+.btn-secondary:hover{border-color:white;transform:translateY(-2px)}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+.footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,.04);padding:60px 40px 30px}
+.footer-content{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.footer-brand svg{width:32px;height:32px}
+.footer-brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px}
+.footer-brand-desc{color:var(--gray);font-size:.88rem;line-height:1.6}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;margin-bottom:16px;color:var(--green-bright)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col a{color:var(--gray);text-decoration:none;font-size:.88rem;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.contact-info p{color:var(--gray);font-size:.88rem;margin-bottom:8px}
+.contact-info a{color:var(--green-bright);text-decoration:none;transition:color .2s}
+.contact-info a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.04);padding-top:24px;text-align:center;color:var(--gray-dark);font-size:.8rem}
+
+@media(max-width:900px){
+.nav-links{display:none}.hamburger{display:flex}
+.stats-row{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+section{padding:70px 24px}.nav{padding:0 20px}.container{padding:0 24px}
+}
+@media(max-width:480px){
+.hero{padding:100px 20px 60px}
+.hero h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+<!-- SVG Icons -->
+<svg style="display:none">
+<symbol id="bear" viewBox="0 0 100 100">
+<circle cx="22" cy="22" r="16" fill="#2a1a0a"/>
+<circle cx="22" cy="22" r="9" fill="#4a3018"/>
+<circle cx="78" cy="22" r="16" fill="#2a1a0a"/>
+<circle cx="78" cy="22" r="9" fill="#4a3018"/>
+<ellipse cx="50" cy="52" rx="38" ry="40" fill="#3b2212"/>
+<ellipse cx="50" cy="54" rx="34" ry="36" fill="#4a2a14"/>
+<ellipse cx="50" cy="64" rx="18" ry="16" fill="#c8a04a"/>
+<ellipse cx="50" cy="62" rx="15" ry="13" fill="#d4aa50"/>
+<rect x="68" y="32" width="16" height="4.5" rx="2" fill="#2a1a08" transform="rotate(8,76,34)"/>
+<rect x="16" y="32" width="16" height="4.5" rx="2" fill="#2a1a08" transform="rotate(-8,24,34)"/>
+<ellipse cx="36" cy="44" rx="6" ry="7" fill="white"/>
+<ellipse cx="64" cy="44" rx="6" ry="7" fill="white"/>
+<circle cx="37" cy="44" r="4" fill="#1a8a2a"/>
+<circle cx="65" cy="44" r="4" fill="#1a8a2a"/>
+<circle cx="37" cy="45" r="2" fill="#082a0c"/>
+<circle cx="65" cy="45" r="2" fill="#082a0c"/>
+<circle cx="35" cy="42" r="1.8" fill="white" opacity=".9"/>
+<circle cx="63" cy="42" r="1.8" fill="white" opacity=".9"/>
+<ellipse cx="50" cy="58" rx="7" ry="5.5" fill="#111"/>
+<path d="M40 68 Q45 76 50 71 Q55 76 60 68" stroke="#2a1808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<rect x="45" y="68" width="10" height="5" rx="1.5" fill="white"/>
+</symbol>
+</svg>
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav">
+<a class='nav-logo' href='/'>
+<img src="../images/logo.png" alt="Cal Strong Logo" style="width: 70px; height: auto;">
+<div class="nav-logo-text">CAL STRONG<span>ATHLETICS</span></div>
+</a>
+<ul class="nav-links" id="navMenu">
+<li><a href='/'>Home</a></li>
+<li class="dropdown">
+<a href='/pages/programs-dark'>Programs</a>
+<ul class="dropdown-menu">
+<li><a href='/pages/kinder-gym'>Kinder Gym</a></li>
+<li><a href='/pages/boys-rec'>Boys Rec</a></li>
+<li><a href='/pages/girls-rec'>Girls Rec</a></li>
+<li><a href='/pages/tumbling'>Tumbling</a></li>
+</ul>
+</li>
+<li><a href="about-dark.html" class="active">About</a></li>
+<li><a href='/pages/coaches-dark'>Coaches</a></li>
+<li><a href='/pages/contact-dark'>Contact</a></li>
+<li><a href="https://portal.iclasspro.com/csagymnastics" target="_blank" class="nav-cta">Customer Portal</a></li>
+</ul>
+<button class="hamburger" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-grid"></div>
+<div class="hero-content">
+<h1>OUR STORY</h1>
+<p class="hero-subtitle">Where Champions Are Built, One Skill at a Time</p>
+</div>
+</section>
+
+<!-- Content Section -->
+<section class="content-section">
+<h2>OUR STORY</h2>
+<h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; color: var(--green-bright); margin-top: 20px;">Where a Hero's Journey Begins</h3>
+
+<p class="lead">California Strong Athletics was founded on the belief that sports should shape identity — not just performance.</p>
+
+<p>What began as an opportunity during uncertain times became a mission: to create a place where kids receive structure, mentorship, and true skill progression — not chaos, inconsistency, or shortcuts.</p>
+
+<p><strong>We don't just run classes. We guide journeys.</strong></p>
+
+<p>Every child walks through our doors unsure of what they're capable of. At Cal Strong, we guide them through challenges, milestones, setbacks, and breakthroughs — building confidence, resilience, discipline, and belief along the way. Gymnastics is the tool. Character is the goal.</p>
+
+<!-- Gym Overview Photo -->
+<div style="position: relative; border-radius: 24px; overflow: hidden; margin: 50px auto; max-width: 420px; border: 1px solid rgba(45,140,60,.2); box-shadow: 0 20px 60px rgba(0,0,0,.4);">
+<img src="../images/gym-photos/zach-founder.jpg" alt="Zachary Stevens - Founder of California Strong Athletics" style="width: 100%; height: auto; object-fit: contain; display: block;">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,.7) 100%);"></div>
+<div style="position: absolute; bottom: 30px; left: 40px; right: 40px;">
+<p style="color: var(--white); font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 2px; margin: 0; text-shadow: 0 2px 12px rgba(0,0,0,.6);">Zachary Stevens - Founder</p>
+</div>
+</div>
+
+<h3>Gymnastics Is the Tool. Community Is the Mission.</h3>
+
+<p>California Strong Athletics was founded in Concord with a clear belief: <strong>Gymnastics is one of the most powerful developmental tools available to children.</strong> It builds:</p>
+
+<ul class="values-list">
+<li class="reveal stagger-1"><strong>Strength</strong></li>
+<li class="reveal stagger-2"><strong>Coordination</strong></li>
+<li class="reveal stagger-3"><strong>Balance</strong></li>
+<li class="reveal stagger-4"><strong>Discipline</strong></li>
+<li class="reveal stagger-5"><strong>Resilience</strong></li>
+<li class="reveal stagger-6"><strong>Courage</strong></li>
+</ul>
+
+<p>But the real impact goes deeper. We are not here just to teach skills. <strong>We are here to build confident young people and lasting relationships within the Concord community.</strong></p>
+
+<p>From Parent & Tot (starting at 1.5 years old) to KinderGym, recreational gymnastics, tumbling, and competitive pathways, every program is built around long-term development — not short-term performance.</p>
+
+<div class="quote-block reveal">
+<blockquote>
+Children first. Sports second. Always.
+</blockquote>
+</div>
+
+<h3>Why Families in Concord Choose Cal Strong</h3>
+
+<p>There are many gymnastics options in the East Bay. Families choose California Strong Athletics because we are intentional about what we build. We operate with:</p>
+
+<ul class="values-list">
+<li class="reveal stagger-1"><strong>Structured progressions</strong></li>
+<li class="reveal stagger-2"><strong>Professional coaching standards</strong></li>
+<li class="reveal stagger-3"><strong>Longer class times that allow real development</strong></li>
+<li class="reveal stagger-4"><strong>Clear communication with families</strong></li>
+<li class="reveal stagger-5"><strong>A leadership-driven culture rooted in accountability and encouragement</strong></li>
+</ul>
+
+<p>This is not a drop-in activity center. This is not a win-at-all-costs environment. This is youth development done with purpose — serving families in Concord, Clayton, Walnut Creek, Pleasant Hill, and surrounding communities.</p>
+
+<p><strong>With over 300 active athletes, California Strong Athletics has become one of Concord's trusted youth gymnastics communities</strong> — not because of hype, but because of consistency.</p>
+
+<div class="stats-row reveal">
+<div class="stat-box">
+<div class="stat-number">1000+</div>
+<div class="stat-label">Athletes Trained</div>
+</div>
+<div class="stat-box">
+<div class="stat-number">300+</div>
+<div class="stat-label">Active Members</div>
+</div>
+<div class="stat-box">
+<div class="stat-number">5.0★</div>
+<div class="stat-label">Yelp & Google</div>
+</div>
+</div>
+
+<h3>More Than Skills — A Community</h3>
+
+<p>After thousands of classes and hundreds of athletes, we've learned something important: <strong>The kids who thrive are not just the ones learning skills. They are the ones who feel like they belong.</strong></p>
+
+<p>At Cal Strong, relationships matter. Kids grow up together here. Families build trust here. Coaches mentor year after year here.</p>
+
+<p>Gymnastics may bring families through the doors. <strong>Community is what keeps them here.</strong></p>
+
+<div class="quote-block reveal">
+<blockquote>
+"The energy here is amazing, the coaches are fantastic, led by Zach who is a great guy and sets the tone with kindness, compassion, and a love of teaching kids."
+</blockquote>
+<cite>— Parent Review, Yelp</cite>
+</div>
+
+<h3>Founder's Message</h3>
+
+<p>California Strong Athletics didn't start because I wanted to open a gymnastics gym. It started because I saw a gap.</p>
+
+<p>I saw youth sports environments that were either too soft — no structure, no standards — or too intense — ego-driven, pressure-heavy, built around winning instead of development.</p>
+
+<p><strong>I knew there had to be something better.</strong></p>
+
+<p>I've always believed that kids rise to the level of the leadership around them. If leadership is organized, disciplined, and steady — kids grow in confidence. If leadership is chaotic or ego-driven — kids feel it.</p>
+
+<p>When I built Cal Strong here in Concord, I wasn't thinking about expansion or trophies. I was thinking about responsibility. Responsibility to the kids who walk through our doors. Responsibility to the parents who trust us. Responsibility to build something that would last in this community.</p>
+
+<p><strong>Gymnastics is one of the most demanding sports in the world.</strong> It exposes fear. It requires courage. It demands discipline. That's exactly why I chose it as the tool. Because if a child can learn to trust themselves upside down, they can learn to trust themselves anywhere.</p>
+
+<p>But the most important thing we build here isn't skill. <strong>It's relationships.</strong></p>
+
+<p>Relationships between coach and athlete. Between families and leadership. Between kids who grow up together year after year.</p>
+
+<p>I want California Strong Athletics to be a place that families talk about ten years from now and say, <em>"That place helped shape my child."</em></p>
+
+<p>Not because we chased trophies. But because we showed up consistently. We held standards. We cared deeply. And we built something real.</p>
+
+<p><strong>This isn't about being the biggest gymnastics gym in Concord. It's about being the most trusted.</strong></p>
+
+<div class="quote-block reveal" style="background: linear-gradient(135deg, rgba(30,107,42,0.15), rgba(45,140,60,0.15)); border-left: 4px solid var(--green-bright);">
+<blockquote style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--green-bright); font-style: normal;">
+Stronger Together. Community Forever.
+</blockquote>
+<cite style="color: var(--gray-light);">— Zachary Stevens, Founder, California Strong Athletics</cite>
+</div>
+
+<h3>Start Your Journey</h3>
+
+<p>Whether your child is 1.5 years old taking their first structured class, or a competitive athlete pursuing higher goals, there is a place for them here.</p>
+
+<p>All new families begin with our <strong>30-Day Conditional Trial</strong>, allowing you to fully experience our programs before committing long term.</p>
+
+<p><strong>From first cartwheel to lifelong confidence — this is where it begins.</strong></p>
+
+<p>And once a child learns what they are capable of, there is no limit to where they can go.</p>
+
+<div class="cta-box-inline reveal">
+<h3>Ready to Join Our Community?</h3>
+<p>Experience the Cal Strong difference. Try us with our 30-day conditional trial.</p>
+<div class="cta-buttons">
+<a href="https://portal.iclasspro.com/csagymnastics" class="btn btn-primary">Start Your 30-Day Conditional Trial</a>
+<a class='btn btn-secondary' href='/pages/contact'>Contact Us</a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-grid">
+<div>
+<div class="footer-brand">
+<img src="../images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
+<div class="footer-brand-name">CAL STRONG</div>
+</div>
+<p class="footer-brand-desc">
+Where champions are built, one skill at a time. Serving the Concord community with expert gymnastics training.
+</p>
+</div>
+
+<div class="footer-col">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="about-dark.html">About Us</a></li>
+<li><a href='/pages/programs-dark'>Programs</a></li>
+<li><a href='/pages/contact-dark'>Contact</a></li>
+<li><a href='/pages/trial-dark'>Start Trial</a></li>
+</ul>
+</div>
+
+<div class="footer-col">
+<h4>Programs</h4>
+<ul>
+<li><a href='/pages/kinder-gym'>Kinder Gym</a></li>
+<li><a href='/pages/boys-rec'>Boys Rec</a></li>
+<li><a href='/pages/girls-rec'>Girls Rec</a></li>
+<li><a href='/pages/tumbling'>Tumbling</a></li>
+</ul>
+</div>
+
+<div class="footer-col">
+<h4>Contact</h4>
+<div class="contact-info">
+<p><strong>Address:</strong></p>
+<p>2231 Commerce Ave, Suite F<br>Concord, CA 94520</p>
+<p style="margin-top:12px"><strong>Phone:</strong></p>
+<p><a href="tel:+19258265690">(925) 826-5690</a></p>
+<p style="margin-top:12px"><strong>Email:</strong></p>
+<p><a href="mailto:info@californiastrongathletics.com">info@californiastrongathletics.com</a></p>
+</div>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>&copy; 2025 California Strong Athletics. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Scroll reveal animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+    } else {
+        nav.classList.remove('scrolled');
+    }
+});
+</script>
+
+
+
+
+
+<!-- Atlas helper bot (shared) -->
+<script src="../js/atlas-widget.js" defer></script>
+</body>
+</html>
