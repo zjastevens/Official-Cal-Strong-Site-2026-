@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cal Strong Classic | Boys Competitive Meet | Feb 27–28, 2027</title>
+<meta name="description" content="Cal Strong Classic — USAG Boys Levels 3–10, February 27–28, 2027 in Concord, CA. $130 per athlete. Texas BBQ for judges and coaches.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--dark:#111;--dark2:#181818;--green:#2d8c3c;--green-bright:#3aab4a;--green-dark:#1e6b2a;--white:#f0f0f0;--gray:#888;--gray-light:#bbb;--gray-dark:#444}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(20px);border-bottom-color:rgba(45,140,60,.1)}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--white);line-height:1.1}
+.nav-logo-text span{color:var(--green-bright);font-size:.7rem;letter-spacing:2px;display:block}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-cta{background:var(--green)!important;color:#fff!important;padding:10px 22px;border-radius:8px;font-weight:700!important}
+.nav-cta:hover{background:var(--green-bright)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--white)}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% center;transform:scale(1.06);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,.2) 40%,rgba(10,10,10,.88) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 48px 72px;max-width:1100px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.2rem,12vw,9rem);letter-spacing:6px;line-height:.88;opacity:0;animation:rise .9s .15s cubic-bezier(.16,1,.3,1) forwards}
+.hero h1 em{font-style:normal;color:var(--green-bright);display:block}
+.hero-line{margin-top:18px;font-size:1.15rem;color:var(--gray-light);max-width:420px;line-height:1.6;opacity:0;animation:rise .9s .35s cubic-bezier(.16,1,.3,1) forwards}
+.hero-cta{margin-top:28px;opacity:0;animation:rise .9s .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+.btn{display:inline-flex;align-items:center;padding:16px 32px;border-radius:12px;font-family:'Barlow',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-bright);transform:translateY(-2px)}
+
+section{padding:88px 48px}
+.wrap{max-width:980px;margin:0 auto}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--green-bright);margin-bottom:12px}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:3px;line-height:.95;margin-bottom:18px}
+.lede{color:var(--gray);font-size:1.08rem;line-height:1.75;max-width:640px}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.08)}
+.fact{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.fact dt{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--green-bright);font-weight:700;margin-bottom:8px}
+.fact dd{font-size:1.15rem;color:var(--white);line-height:1.5}
+
+.pay-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.pay-split h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;margin-bottom:12px;color:var(--green-bright)}
+.pay-split p,.pay-split address{color:var(--gray-light);font-style:normal;line-height:1.7;font-size:1.02rem}
+.pay-split a{color:var(--green-bright);text-decoration:none}
+.include{margin-top:40px;color:var(--gray);line-height:1.7}
+.include strong{color:var(--white)}
+
+.awards{margin-top:8px}
+.awards li{list-style:none;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.08rem;line-height:1.55;color:var(--gray-light)}
+.awards li strong{color:var(--white);display:block;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+
+.dates{margin-top:36px}
+.date-row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:22px 0;border-top:1px solid rgba(255,255,255,.08)}
+.date-row:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+.date-row time{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:1px;color:var(--green-bright)}
+.date-row p{color:var(--gray-light);line-height:1.6}
+
+.venue-block p{color:var(--gray-light);font-size:1.1rem;line-height:1.7}
+.venue-block a{color:var(--green-bright);text-decoration:none}
+
+.flyer{margin-top:48px;width:100%;max-width:560px;height:auto;display:block}
+.cta-end{text-align:left;background:linear-gradient(180deg,#101810,var(--black))}
+.cta-end p{color:var(--gray);margin:0 0 28px;max-width:520px;line-height:1.7}
+
+.footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,.04);padding:60px 40px 30px}
+.footer-content{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px}
+.footer-brand-desc{color:var(--gray);font-size:.88rem;line-height:1.6;margin-top:16px}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;margin-bottom:16px;color:var(--green-bright)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col a{color:var(--gray);text-decoration:none;font-size:.88rem}
+.footer-col a:hover{color:var(--white)}
+.contact-info p{color:var(--gray);font-size:.88rem;margin-bottom:8px}
+.contact-info a{color:var(--green-bright);text-decoration:none}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.04);padding-top:24px;text-align:center;color:var(--gray-dark);font-size:.8rem}
+
+@media(max-width:900px){
+.nav{padding:0 20px}
+.nav-links{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(10,10,10,.98);flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid rgba(45,140,60,.2)}
+.nav-links.active{display:flex}
+.hamburger{display:flex}
+.hero-content{padding:0 24px 56px}
+.hero h1{letter-spacing:3px}
+section{padding:72px 24px}
+.facts,.pay-split{grid-template-columns:1fr}
+.date-row{grid-template-columns:1fr;gap:6px}
+.footer-grid{grid-template-columns:1fr}
+.pay-split{gap:36px}
+}
+</style>
+<script src="../js/iclasspro-attribution.js" defer></script>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+<a class="nav-logo" href="/">
+<img src="/images/logo.png" alt="California Strong Athletics Logo" style="width:70px;height:auto">
+<div class="nav-logo-text">CAL STRONG<span>ATHLETICS</span></div>
+</a>
+<ul class="nav-links" id="navMenu">
+<li><a href="/">Home</a></li>
+<li><a href="/pages/events">Events</a></li>
+<li><a href="/pages/cal-strong-classic" class="active">Classic</a></li>
+<li><a href="/pages/contact">Contact</a></li>
+<li><a href="https://portal.iclasspro.com/csagymnastics" target="_blank" class="nav-cta">Customer Portal</a></li>
+</ul>
+<button class="hamburger" id="mobileMenuToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+<img class="hero-photo" src="/.netlify/images?url=/images/events/cal-strong-classic-flyer.jpg&w=1920&q=75" alt="">
+<div class="hero-veil"></div>
+<div class="hero-content">
+<h1>CAL STRONG <em>CLASSIC</em></h1>
+<p class="hero-line">Boys competitive meet. USAG. Levels 3–10.</p>
+<div class="hero-cta"><a class="btn btn-primary" href="#register">Enter the Meet</a></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="kicker">The Meet</div>
+<h2>Two days. Boys Levels 3 through 10.</h2>
+<p class="lede">A USA Gymnastics boys competitive meet, hosted at The Power Sports Academy in Martinez.</p>
+<dl class="facts">
+<div class="fact"><dt>When</dt><dd>February 27–28, 2027</dd></div>
+<div class="fact"><dt>Where</dt><dd>The Power Sports Academy<br>360 Ferry St<br>Martinez, CA 94553</dd></div>
+<div class="fact"><dt>Levels</dt><dd>3–10 · USAG Boys</dd></div>
+<div class="fact"><dt>Entry</dt><dd>$130 per athlete · no team fees</dd></div>
+<div class="fact"><dt>Format</dt><dd>Timed warm-ups</dd></div>
+<div class="fact"><dt>Equipment</dt><dd>AAI</dd></div>
+</dl>
+</div>
+</section>
+
+<section id="register" style="background:var(--dark)">
+<div class="wrap">
+<div class="kicker">Registration</div>
+<h2>$130 per athlete. No team fees.</h2>
+<p class="lede">Payment is due by November 1, 2026. Email your roster to <a href="mailto:zachary.stevens@californiastrongathletics.com" style="color:var(--green-bright);text-decoration:none">zachary.stevens@californiastrongathletics.com</a>, then send payment by mail or Venmo.</p>
+<div class="pay-split">
+<div>
+<h3>Venmo</h3>
+<p><a href="https://venmo.com/californiastrongathletics" target="_blank" rel="noopener">@californiastrongathletics</a><br>Include club name and athlete count in the note.</p>
+</div>
+<div>
+<h3>Mail</h3>
+<address>
+5858 Croft Lane<br>
+Loomis, CA 95650
+</address>
+<p style="margin-top:12px">Payable to California Strong Athletics.</p>
+</div>
+</div>
+<p class="include"><strong>With your roster, include:</strong> club name, coach contact, athlete names, USAG numbers, and competing levels.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="kicker">Awards</div>
+<h2>Medals, all-around, and team banners.</h2>
+<ul class="awards">
+<li><strong>Events</strong> Medals for the top 6 on each event.</li>
+<li><strong>All-Around</strong> Awards for the top 50% of athletes.</li>
+<li><strong>Team</strong> Banners for the top 3 teams in each session.</li>
+<li><strong>Largest team</strong> $100 to the head coach of the largest team in each session.</li>
+<li><strong>Session champion</strong> $50 to the head coach of the 1st-place team in each session.</li>
+</ul>
+</div>
+</section>
+
+<section style="background:var(--dark)">
+<div class="wrap">
+<div class="kicker">Hospitality</div>
+<h2>Texas BBQ for judges and coaches.</h2>
+<p class="lede">Lunch both days, with vegetarian and vegan options.</p>
+<img class="flyer" src="/images/events/cal-strong-classic-flyer.jpg" alt="Cal Strong Classic 2027 boys meet flyer">
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="kicker">Spectators</div>
+<h2>$20 adults. $10 kids (5 and under free).</h2>
+<p class="lede">Admission is per session at the door.</p>
+</div>
+</section>
+
+<section style="background:var(--dark)">
+<div class="wrap">
+<div class="kicker">Deadlines</div>
+<h2>Mark the calendar.</h2>
+<div class="dates">
+<div class="date-row">
+<time datetime="2026-11-01">Nov 1, 2026</time>
+<p>Entries and payment due. $130 per athlete. No team fees.</p>
+</div>
+<div class="date-row">
+<time datetime="2027-01-01">Jan 1, 2027</time>
+<p>Final roster updates, level changes, and cancellations. No refunds after this date.</p>
+</div>
+<div class="date-row">
+<time datetime="2027-02-27">Feb 27–28, 2027</time>
+<p>Cal Strong Classic. Timed warm-ups. Schedule published after the January 1 roster deadline.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta-end">
+<div class="wrap">
+<div class="kicker">Meet Director</div>
+<h2>Zach Stevens</h2>
+<p>Coaches, email or call with entries and questions.</p>
+<p class="venue-block">
+<a href="mailto:zachary.stevens@californiastrongathletics.com">zachary.stevens@californiastrongathletics.com</a><br>
+<a href="tel:+19259937295">(925) 993-7295</a>
+</p>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-grid">
+<div>
+<div class="footer-brand">
+<img src="/images/logo.png" alt="Cal Strong Logo" style="width:50px;height:auto">
+<div class="footer-brand-name">CAL STRONG</div>
+</div>
+<p class="footer-brand-desc">Where champions are built, one skill at a time. Serving the Concord community with expert gymnastics training.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="/pages/about">About Us</a></li>
+<li><a href="/pages/events">Events</a></li>
+<li><a href="/pages/cal-strong-classic">Cal Strong Classic</a></li>
+<li><a href="/pages/contact">Contact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Programs</h4>
+<ul>
+<li><a href="/pages/kinder-gym">Kinder Gym</a></li>
+<li><a href="/pages/boys-rec">Boys Rec</a></li>
+<li><a href="/pages/girls-rec">Girls Rec</a></li>
+<li><a href="/pages/tumbling">Tumbling</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Contact</h4>
+<div class="contact-info">
+<p>2231 Commerce Ave, Suite F<br>Concord, CA 94520</p>
+<p style="margin-top:12px"><a href="tel:+19258265690">(925) 826-5690</a></p>
+<p><a href="mailto:info@californiastrongathletics.com">info@californiastrongathletics.com</a></p>
+</div>
+</div>
+</div>
+<div class="footer-bottom"><p>&copy; 2026 California Strong Athletics. All rights reserved.</p></div>
+</div>
+</footer>
+
+<script>
+window.addEventListener('scroll', function() {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.pageYOffset > 50);
+});
+document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+  var open = document.getElementById('navMenu').classList.toggle('active');
+  this.classList.toggle('active', open);
+  this.setAttribute('aria-expanded', open);
+});
+</script>
+<script src="/js/atlas-widget.js?v=20260930ge" defer></script>
+</body>
+</html>

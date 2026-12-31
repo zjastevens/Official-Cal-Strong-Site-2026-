@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gymnastics, Tumble & Ninja | California Strong Athletics | Concord, CA</title>
 <meta name="description" content="From first cartwheel to big dreams. Award-winning gymnastics classes for kids 2.5-18 in Concord, CA. USAG-certified coaches, 5.0 stars, 30-day conditional trial.">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/class-finder-v2.css?v=20260903">
 <style>
 :root{--black:#0a0a0a;--dark:#111;--dark2:#181818;--green:#2d8c3c;--green-bright:#3aab4a;--green-dark:#1e6b2a;--green-glow:rgba(45,140,60,.15);--white:#f0f0f0;--gray:#888;--gray-light:#bbb;--gray-dark:#444}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
@@ -275,6 +276,7 @@ section{padding:70px 24px}.nav{padding:0 20px}
 .cf{text-align:center;padding:7px;font-size:.6rem;color:#333;letter-spacing:1px;text-transform:uppercase;font-weight:600;border-top:1px solid rgba(255,255,255,.02)}.cf span{color:var(--green)}
 @media(max-width:480px){.atlas-chat{width:calc(100vw - 16px);right:8px;bottom:96px;height:calc(100vh - 120px)}.atlas-toggle{width:58px;height:58px;bottom:18px;right:14px}.atlas-handstand-animation{width:120px;height:120px;left:10px;bottom:0}}
 </style>
+<script src="js/iclasspro-attribution.js" defer></script>
 </head>
 <body>
 <!-- SVG Icons -->
@@ -307,7 +309,7 @@ section{padding:70px 24px}.nav{padding:0 20px}
 <!-- Navigation -->
 <nav class="nav" id="mainNav">
 <a href="/" class="nav-logo">
-<img src="images/logo.png" alt="California Strong Athletics Logo" style="width: 70px; height: auto;">
+<img src="/.netlify/images?url=/images/logo.png&w=140&q=80" alt="California Strong Athletics Logo" width="70" height="70" decoding="async" fetchpriority="high" style="width: 70px; height: auto;">
 <div class="nav-logo-text">CAL STRONG<span>ATHLETICS</span></div>
 </a>
 <ul class="nav-links" id="navMenu">
@@ -324,6 +326,7 @@ section{padding:70px 24px}.nav{padding:0 20px}
 <li><a href='/pages/birthday-parties'>Birthday Parties</a></li>
 <li><a href='/pages/camps'>Camps</a></li>
 <li><a href='/pages/events'>Events</a></li>
+<li><a href='/pages/cal-strong-classic'>Cal Strong Classic</a></li>
 <li><a href='/pages/pay-in-full'>Pay-in-Full Deal</a></li>
 <li><a href='/pages/about'>About</a></li>
 <li><a href='/pages/contact'>Contact</a></li>
@@ -337,10 +340,8 @@ section{padding:70px 24px}.nav{padding:0 20px}
 
 <!-- Hero Section -->
 <section class="hero">
-<!-- Video Background -->
-<video autoplay muted loop playsinline class="hero-video">
-<source src="images/gym-photos/hero-video.mp4" type="video/mp4">
-</video>
+<!-- Background image (served + optimized via Netlify Image CDN) -->
+<img src="/.netlify/images?url=/images/gym-photos/hero-gym-wide.jpg&w=1920&q=70" alt="" aria-hidden="true" class="hero-video" decoding="async" fetchpriority="high">
 <div class="hero-bg"></div>
 <div class="hero-grid"></div>
 <div class="hero-content">
@@ -365,6 +366,7 @@ That's where the journey begins. Through structured progressions and intentional
 <div class="hero-buttons">
 <a href="https://portal.iclasspro.com/csagymnastics" class="btn btn-primary">Begin the Journey<span style="display:block;font-size:0.7rem;font-weight:400;margin-top:4px;opacity:0.9">30-Day Conditional Trial</span></a>
 <a href="#class-finder" class="btn btn-outline">Find Your Class</a>
+<a href="#faq" class="btn btn-outline">FAQs</a>
 </div>
 </div>
 </section>
@@ -402,7 +404,7 @@ That's where the journey begins. Through structured progressions and intentional
 
 <a class='program-card reveal stagger-1' href='/pages/kinder-gym'>
 <div style="width:100%;height:180px;overflow:hidden;border-radius:12px 12px 0 0;margin:-40px -30px 20px -30px">
-<img src="images/gym-photos/kindergym.jpg" style="width:100%;height:100%;object-fit:cover">
+<img src="/.netlify/images?url=/images/gym-photos/kindergym.jpg&w=800&q=70" alt="KinderGym class" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">
 </div>
 <h3>KINDER GYM</h3>
 <p>Early heroes are built through movement. Our KinderGym program introduces coordination, balance, listening skills, and social confidence in a structured and supportive environment. Every obstacle conquered becomes a building block for independence and courage. This is where bravery starts small — and grows fast.</p>
@@ -411,7 +413,7 @@ That's where the journey begins. Through structured progressions and intentional
 
 <a class='program-card reveal stagger-2' href='/pages/girls-rec'>
 <div style="width:100%;height:180px;overflow:hidden;border-radius:12px 12px 0 0;margin:-40px -30px 20px -30px">
-<img src="images/gym-photos/girls-gymnastics.jpg" style="width:100%;height:100%;object-fit:cover">
+<img src="/.netlify/images?url=/images/gym-photos/girls-gymnastics.jpg&w=800&q=70" alt="Girls gymnastics class" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">
 </div>
 <h3>GIRLS GYMNASTICS</h3>
 <p>This is where belief replaces doubt. Our recreational program challenges athletes to progress through structured skill development while learning discipline, focus, and perseverance. Each level introduces new physical challenges and new internal growth. They don't just learn skills. They learn what they are capable of.</p>
@@ -420,7 +422,7 @@ That's where the journey begins. Through structured progressions and intentional
 
 <a class='program-card reveal stagger-3' href='/pages/boys-rec'>
 <div style="width:100%;height:180px;overflow:hidden;border-radius:12px 12px 0 0;margin:-40px -30px 20px -30px">
-<img src="images/gym-photos/boys-gymnastics.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 70%">
+<img src="/.netlify/images?url=/images/gym-photos/boys-gymnastics.jpg&w=800&q=70" alt="Boys gymnastics class" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 70%">
 </div>
 <h3>BOYS GYMNASTICS</h3>
 <p>This is where belief replaces doubt. Our recreational program challenges athletes to progress through structured skill development while learning discipline, focus, and perseverance. Each level introduces new physical challenges and new internal growth. They don't just learn skills. They learn what they are capable of.</p>
@@ -429,7 +431,7 @@ That's where the journey begins. Through structured progressions and intentional
 
 <a class='program-card reveal stagger-4' href='/pages/tumbling'>
 <div style="width:100%;height:180px;overflow:hidden;border-radius:12px 12px 0 0;margin:-40px -30px 20px -30px">
-<img src="images/gym-photos/tumbling.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 40%">
+<img src="/.netlify/images?url=/images/gym-photos/tumbling.jpg&w=800&q=70" alt="Tumbling class" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 40%">
 </div>
 <h3>TUMBLING</h3>
 <p>Power. Control. Confidence. Our tumbling program develops explosive strength and body awareness while teaching athletes how to safely push their limits. Progress here isn't accidental — it's earned through consistency and mindset. Champions may train here. But heroes are built through the process.</p>
@@ -535,54 +537,46 @@ That's where the journey begins. Through structured progressions and intentional
 
 <!-- Class Finder Wizard -->
 <section id="class-finder">
-<div class="class-finder-container reveal">
-<div class="class-finder-header">
-<div class="section-label">Not Sure Where to Start?</div>
-<div class="section-title">FIND THE PERFECT CLASS</div>
-<p class="section-desc">Tell us your child's age and gender, and we'll show you available class times to enroll right away.</p>
-</div>
+<div class="cf-wrap">
+  <div class="cf-hero">
+    <div class="cf-title">The <span>Smarter</span> Way to Schedule Your Family</div>
+    <p>Enter your kids' ages and we'll show you which class times line up — so everyone trains together and you make one trip.</p>
+  </div>
 
-<form id="classFinderForm" class="finder-form">
-<div class="form-field">
-<label>Child's Age</label>
-<select id="ageSelector" required>
-<option value="">Select Age Range</option>
-<option value="1.5-2.5">18 months - 2.5 years</option>
-<option value="2.5-3.5">2.5-3.5 years old</option>
-<option value="3.5-4.5">3.5-4.5 years old</option>
-<option value="4.5-5.5">4.5-5.5 years old</option>
-<option value="5.5-7">5.5-7 years old</option>
-<option value="7-9">7-9 years old</option>
-<option value="9-11">9-11 years old</option>
-<option value="11-13">11-13 years old</option>
-<option value="13-16">13-16 years old</option>
-</select>
-</div>
+  <div class="step-label">Step 1</div>
+  <div class="step-title">Add Your Kids</div>
 
-<div class="form-field">
-<label>Gender</label>
-<div class="gender-options">
-<div class="gender-option">
-<input type="radio" id="genderBoy" name="gender" value="boy" required>
-<label for="genderBoy">Boy</label>
-</div>
-<div class="gender-option">
-<input type="radio" id="genderGirl" name="gender" value="girl" required>
-<label for="genderGirl">Girl</label>
-</div>
-<div class="gender-option">
-<input type="radio" id="genderEither" name="gender" value="either" required>
-<label for="genderEither">Either</label>
-</div>
-</div>
-</div>
+  <div class="kids-section">
+    <div id="cf-kids-container"></div>
+    <button class="add-kid-btn" id="cf-add-kid-btn" onclick="cfAddKid()">+ Add Another Child</button>
+  </div>
 
-<button type="submit" class="finder-submit">Find My Class</button>
-</form>
+  <button class="find-btn" onclick="cfFindCombos()">Find Best Schedule Options →</button>
 
-<div id="finderResults" class="finder-results">
-<div id="resultsGrid" class="results-grid"></div>
-</div>
+  <div id="cf-results">
+    <div class="step-label">Step 2</div>
+    <div class="step-title">Best Schedule Combinations</div>
+
+    <div id="cf-discount-banner" class="discount-banner">
+      <div class="discount-icon">🎉</div>
+      <div class="discount-text">
+        <strong>20% Sibling Discount</strong> — automatically applied when you enroll 2 or more children. Any combination below qualifies!
+      </div>
+    </div>
+
+    <div id="cf-writedown-reminder" class="writedown-reminder">
+      <span>📝</span>
+      <div>Before you enroll — <strong style="color:#fff">write down the day and class time</strong> that works for your family. You'll need the specific day and time when registering in iClassPro.</div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#00FF00"></div>Same / overlapping time</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f5c842"></div>Back-to-back (≤30 min)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#444"></div>Same day, separate times</div>
+    </div>
+
+    <div id="cf-results-content"></div>
+  </div>
 </div>
 </section>
 
@@ -597,7 +591,7 @@ Founded by Zachary Stevens in Concord, California, Cal Strong began with a simpl
 </p>
 
 <div style="max-width:800px;margin:40px auto;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(45,140,60,.2);box-shadow:0 20px 60px rgba(0,0,0,.4)">
-<img src="images/gym-photos/zachpic.jpg" alt="Coach Zach Stevens" style="width:100%;height:400px;object-fit:cover;display:block">
+<img src="/.netlify/images?url=/images/gym-photos/zachpic.jpg&w=900&q=75" alt="Coach Zach Stevens" loading="lazy" decoding="async" style="width:100%;height:400px;object-fit:cover;display:block">
 </div>
 
 <div class="about-values">
@@ -711,7 +705,7 @@ Gymnastics builds all of this faster and more completely than any other sport. I
 <div style="display:flex;gap:40px;margin-top:50px;align-items:start;flex-wrap:wrap">
 <!-- Photo Left -->
 <div style="flex:0 0 450px;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(45,140,60,.2);box-shadow:0 20px 60px rgba(0,0,0,.4)">
-<img src="images/gym-photos/kindergym-homepage.jpg" alt="KinderGym students" style="width:100%;height:550px;object-fit:cover;display:block">
+<img src="/.netlify/images?url=/images/gym-photos/kindergym-homepage.jpg&w=1000&q=72" alt="KinderGym students" loading="lazy" decoding="async" style="width:100%;height:550px;object-fit:cover;display:block">
 </div>
 
 <!-- Benefit Cards Right -->
@@ -751,101 +745,141 @@ Gymnastics builds all of this faster and more completely than any other sport. I
 <div class="faq-list">
 <div class="faq-item reveal stagger-1">
 <div class="faq-question" onclick="toggleFaq(this)">
-<span>What ages do you serve?</span>
+<span>What ages and programs do you offer?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>We offer programs for ages 1.5 through 18+. KinderGym (1.5-5.5), Recreational Gymnastics (5.5-14), Tumbling (5.5-16), Competitive Teams (5-18), and Adult Gymnastics (16+).</p>
+<p>Cal Strong offers Parent &amp; Tot beginning at age 1.5, three Kindergym levels beginning at age 3.5, Girls and Boys Recreational Gymnastics, Tumbling, High School Cheer Tumbling, Adult Tumbling, and Pre-Team and Competitive Team programs. Placement is based on age, readiness, and skill level.</p>
 </div>
 </div>
 
 <div class="faq-item reveal stagger-2">
 <div class="faq-question" onclick="toggleFaq(this)">
-<span>How much does it cost?</span>
+<span>How much do classes cost?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>KinderGym starts at $125/month. Recreational Gymnastics (Levels 1-2) and Tumbling start at $145/month. Rec Level 3 starts at $170/month. We offer flexible month-to-month memberships with three tiers (Kickoff, Platinum, Ultimate). You can upgrade or downgrade anytime through your portal.</p>
+<p>Kindergym starts at $125/month. Recreational Levels 1–2 and Tumbling start at $145/month. Level 3 Rec classes are $170/month. Platinum and Ultimate memberships provide additional weekly classes and bonus-class benefits. A one-time $75 annual registration and insurance fee applies per student. We also offer a 20% sibling discount and up to 73% off an additional recreational or tumbling class.</p>
 </div>
 </div>
 
 <div class="faq-item reveal stagger-3">
 <div class="faq-question" onclick="toggleFaq(this)">
-<span>What is the 30-day conditional trial?</span>
+<span>What is the 30-Day Conditional Trial?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>Yes! We offer a 30-day conditional trial. Enroll, attend all your scheduled classes for 30 days, and if your child isn't absolutely loving it, we'll refund your tuition. The catch? You have to actually show up—one class isn't enough to know if gymnastics is right. Total risk: just the $75 annual insurance fee (non-refundable).</p>
+<p>Available for Recreational Gymnastics, Tumbling, and Kindergym (not team programs). When you enroll, you start an active month-to-month membership that continues automatically unless you submit written cancellation. During the first 30 days, attend every scheduled class — up to the first four classes. If it's not the right fit after completing those classes, you can request a tuition refund. Missing a scheduled class or continuing beyond four classes ends refund eligibility. The $75 annual fee is non-refundable.</p>
 </div>
 </div>
 
 <div class="faq-item reveal stagger-4">
-<div class="faq-question" onclick="toggleFaq(this)">
-<span>Are your coaches certified?</span>
-<span class="faq-toggle">+</span>
-</div>
-<div class="faq-answer">
-<p>Absolutely! All our coaches are USAG (USA Gymnastics) certified and trained in safety, progressions, and age-appropriate instruction. Many competed at collegiate and international levels.</p>
-</div>
-</div>
-
-<div class="faq-item reveal stagger-5">
 <div class="faq-question" onclick="toggleFaq(this)">
 <span>What should my child wear?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>Comfortable athletic wear that allows full range of motion. Leotards, athletic shorts, and fitted t-shirts work great. No jeans or baggy clothing. Bare feet or gymnastics shoes only—no socks.</p>
+<p>Fitted athletic clothing that allows a full range of motion. Secure long hair. No jewelry, jeans, restrictive clothing, or baggy clothing. Trampoline socks are allowed; otherwise athletes participate barefoot.</p>
 </div>
 </div>
 
-<div class="faq-item reveal stagger-6">
+<div class="faq-item reveal stagger-5">
 <div class="faq-question" onclick="toggleFaq(this)">
 <span>Can parents watch classes?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>Yes! We have a comfortable viewing area where parents can watch their children during class. We find that some younger kids focus better without parents in the gym initially, but you're always welcome to observe.</p>
+<p>Yes! Families can watch from our comfortable viewing lobby through the windows and live camera stream. For safety, parents may not enter the gym unless they are participating in Parent &amp; Tot with their child.</p>
+</div>
+</div>
+
+<div class="faq-item reveal stagger-6">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Do you offer makeup or bonus classes?</span>
+<span class="faq-toggle">+</span>
+</div>
+<div class="faq-answer">
+<p>Cal Strong does not offer traditional makeup classes. Kickoff members receive one bonus class per month; Platinum and Ultimate members receive two. Bonus classes may be requested up to seven days in advance, are subject to availability, and do not roll over. To request one, email info@californiastrongathletics.com with the class and time you'd like.</p>
 </div>
 </div>
 
 <div class="faq-item reveal stagger-1">
 <div class="faq-question" onclick="toggleFaq(this)">
-<span>How do I cancel my membership?</span>
+<span>What are Unlimited Classes?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>Log into your portal or email info@californiastrongathletics.com before the last day of the month to avoid being charged for the next month. Our memberships are flexible month-to-month with no long-term contracts.</p>
+<p>Enrolled members have access to Unlimited Classes during <strong>June, July, November, and December</strong>. During these months, eligible members can check into additional classes beyond their regular schedule. Booking is same-day only and based on eligibility and age. To reserve a spot, identify the specific class and time you'd like to attend and email <a href="mailto:info@californiastrongathletics.com" style="color:var(--green-bright)">info@californiastrongathletics.com</a> with your request. Availability is not guaranteed.</p>
 </div>
 </div>
 
 <div class="faq-item reveal stagger-2">
 <div class="faq-question" onclick="toggleFaq(this)">
-<span>Do you offer makeup classes?</span>
+<span>How do I cancel my membership?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>We don't offer traditional makeup classes. Instead, every membership includes 1-2 bonus classes per month depending on your tier. Use these as makeups when needed or for extra practice.</p>
+<p>Submit written notice through your customer portal or email info@californiastrongathletics.com <strong>before the first day of the month</strong>. Notices received on or after the first extend the drop period. Competitive team deposits follow a separate team drop policy.</p>
 </div>
 </div>
 
-<div class="faq-item reveal stagger-3">
+<div class="faq-item reveal stagger-2">
 <div class="faq-question" onclick="toggleFaq(this)">
 <span>Can my kids take classes at the same time?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>We do our best to coordinate schedules for families! Email info@californiastrongathletics.com with your kids' ages/programs and we'll help find overlapping class times. Plus, you'll get a 20% sibling discount.</p>
+<p>Absolutely! Use our <a href="/#class-finder" style="color:var(--green-bright)">Family Class Finder</a> to see all overlapping same-day class combinations. Plus, you'll receive a 20% sibling discount on additional children enrolled. Email info@californiastrongathletics.com to coordinate schedules.</p>
+</div>
+</div>
+
+<div class="faq-item reveal stagger-3">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Do you offer Adult Tumbling?</span>
+<span class="faq-toggle">+</span>
+</div>
+<div class="faq-answer">
+<p>Yes! Adult Tumbling meets Tuesdays from 7:30–8:30 PM. Pricing: $25 per drop-in class or $160 for an eight-class punch pass that can be used as you go. No experience needed — all skill levels welcome.</p>
 </div>
 </div>
 
 <div class="faq-item reveal stagger-4">
 <div class="faq-question" onclick="toggleFaq(this)">
-<span>Can my child do both Rec and Tumbling?</span>
+<span>What special events do you offer?</span>
 <span class="faq-toggle">+</span>
 </div>
 <div class="faq-answer">
-<p>Yes! Since they're priced the same, you can use one Platinum membership ($185/month) for 1 Rec class + 1 Tumbling class per week. This is more cost-effective than two separate memberships.</p>
+<p>Cal Strong hosts <strong>Open Gym</strong> on the first Friday of the month (7:00–8:30 PM, $15 early bird for members), <strong>Parents Night Out</strong> on the third Friday (7:00–10:30 PM, $55 early bird), and a <strong>Tumbling Clinic</strong> on the last Friday ($40 early bird). All events require online registration — check the parent portal for current dates and availability.</p>
+</div>
+</div>
+
+<div class="faq-item reveal stagger-5">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>Do you host birthday parties?</span>
+<span class="faq-toggle">+</span>
+</div>
+<div class="faq-answer">
+<p>Yes! Birthday packages start at $399 (Ninja Plus, up to 10 children). Ninja Gold is $499 for up to 15 children, and Ninja Extreme is $599 for up to 20 children. Additional children are $15 each. Optional add-ons include extended gym time, additional coaches, and a bounce house. Check the parent portal for availability and current add-on pricing.</p>
+</div>
+</div>
+
+<div class="faq-item reveal stagger-6">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>What is the Cal Strong Classic?</span>
+<span class="faq-toggle">+</span>
+</div>
+<div class="faq-answer">
+<p>The Cal Strong Classic is a boys gymnastics meet for USAG Levels 3–10 on February 27–28, 2027. Athlete entry is $130. Spectator admission is $20; children age 5 and under are free. See the <a href="/pages/cal-strong-classic" style="color:var(--green-bright)">Cal Strong Classic page</a> for registration details and deadlines.</p>
+</div>
+</div>
+
+<div class="faq-item reveal stagger-1">
+<div class="faq-question" onclick="toggleFaq(this)">
+<span>How do I use the parent portal app?</span>
+<span class="faq-toggle">+</span>
+</div>
+<div class="faq-answer">
+<p>Download the iClassPro app and enter organization keyword <strong>CSAGYMNASTICS</strong>. Use the portal to manage enrollment, submit drop requests, book bonus classes, and register for special events. For management support, email info@californiastrongathletics.com.</p>
 </div>
 </div>
 </div>
@@ -921,7 +955,7 @@ Current Instagram: @californiastrongathletics
 <div class="footer-grid">
 <div>
 <div class="footer-brand">
-<img src="images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
+<img src="/.netlify/images?url=/images/logo.png&w=100&q=80" alt="Cal Strong Logo" width="50" height="50" loading="lazy" decoding="async" style="width: 50px; height: auto;">
 <div class="footer-brand-name">CAL STRONG</div>
 </div>
 <p class="footer-brand-desc">
@@ -936,6 +970,7 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 <li><a href='/pages/birthday-parties'>Birthday Parties</a></li>
 <li><a href='/pages/camps'>Camps</a></li>
 <li><a href='/pages/events'>Events</a></li>
+<li><a href='/pages/cal-strong-classic'>Cal Strong Classic</a></li>
 <li><a href='/pages/contact'>Contact</a></li>
 <li><a href="https://portal.iclasspro.com/csagymnastics">Start Trial</a></li>
 </ul>
@@ -975,10 +1010,10 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 
 
 <script src="js/main.js"></script>
-<script src="js/class-finder.js?v=20260225c"></script>
+<script src="js/class-finder-v2.js?v=20260923" defer></script>
 
 
 <!-- Atlas helper bot (shared) -->
-<script src="js/atlas-widget.js" defer></script>
+<script src="js/atlas-widget.js?v=20260930ge" defer></script>
 </body>
 </html>

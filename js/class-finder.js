@@ -23,7 +23,7 @@ const programs = {
         url: 'pages/kinder-gym.html',
         programId: 17,
         minAge: 3.5,
-        maxAge: 5.5,
+        maxAge: 5.4,
         gender: 'both'
     },
     'boys-rec': {
@@ -142,44 +142,51 @@ function findMatchingPrograms(age, gender) {
 function getPortalURL(age, gender) {
     // Use exact URLs provided by Kailey for specific age/gender combinations
     
-    // Age 1.5-5 (KinderGym only - program 17)
-    if (age >= 1.5 && age <= 5.5) {
+    // Age 1.5-5 (KinderGym / Parent & Tot only - program 17)
+    // Upper bound is strictly < 5.5 so "5-6 years" (midpoint 5.5) falls through to Rec
+    if (age >= 1.5 && age < 5.5) {
         return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,2&programs=17';
     }
-    
-    // Age 5.5-7 (midpoint 6.5)
+
+    // Age 5.5-7.5 (Boys/Girls Rec + Tumbling)
     if (age >= 5.5 && age <= 7.5) {
         if (gender === 'boy') {
             return 'https://portal.iclasspro.com/csagymnastics/classes?genders=1,2&programs=60,62';
         } else if (gender === 'girl') {
             return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,2&programs=56,60';
-        } else if (gender === 'either') {
+        } else {
             return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,1,2&programs=56,60,62';
         }
     }
-    
-    // Age 9-11 (midpoint 10)
+
+    // Age 8.5-11.5
     if (age >= 8.5 && age <= 11.5) {
         if (gender === 'boy') {
             return 'https://portal.iclasspro.com/csagymnastics/classes?genders=1,2&programs=60,62,70';
         } else if (gender === 'girl') {
             return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,2&programs=56,60,70';
-        } else if (gender === 'either') {
-            // For "either" gender 9-11, show all programs
+        } else {
             return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,1,2&programs=56,60,62,70';
         }
     }
-    
-    // Fallback: Build URL dynamically for other age ranges
-    const programIds = [17, 56, 60, 62].join(','); // All main programs
-    let genderFilter = '0,1,2'; // default: all
-    if (gender === 'boy') {
-        genderFilter = '1,2'; // boys + coed
-    } else if (gender === 'girl') {
-        genderFilter = '0,2'; // girls + coed
+
+    // Age 12+ (12-13, 13-14) — was falling to fallback which wrongly included KinderGym
+    if (age >= 11.5) {
+        if (gender === 'boy') {
+            return 'https://portal.iclasspro.com/csagymnastics/classes?genders=1,2&programs=60,62';
+        } else if (gender === 'girl') {
+            return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,2&programs=56,60';
+        } else {
+            return 'https://portal.iclasspro.com/csagymnastics/classes?genders=0,1,2&programs=56,60,62';
+        }
     }
-    
-    return `https://portal.iclasspro.com/csagymnastics/classes?genders=${genderFilter}&programs=${programIds}`;
+
+    // Fallback (no KinderGym — should not normally reach here)
+    let genderFilter = '0,1,2';
+    if (gender === 'boy') genderFilter = '1,2';
+    else if (gender === 'girl') genderFilter = '0,2';
+
+    return `https://portal.iclasspro.com/csagymnastics/classes?genders=${genderFilter}&programs=56,60,62`;
 }
 
 // Display results

@@ -112,6 +112,7 @@ section{padding:70px 24px}.nav{padding:0 20px}.container{padding:0 24px}
 .hero h1{font-size:2.5rem}
 }
 </style>
+<script src="../js/iclasspro-attribution.js" defer></script>
 </head>
 <body>
 <!-- SVG Icons -->
@@ -144,7 +145,7 @@ section{padding:70px 24px}.nav{padding:0 20px}.container{padding:0 24px}
 <!-- Navigation -->
 <nav class="nav" id="mainNav">
 <a class='nav-logo' href='/'>
-<img src="../images/logo.png" alt="Cal Strong Logo" style="width: 70px; height: auto;">
+<img src="/images/logo.png" alt="Cal Strong Logo" style="width: 70px; height: auto;">
 <div class="nav-logo-text">CAL STRONG<span>ATHLETICS</span></div>
 </a>
 <ul class="nav-links">
@@ -158,7 +159,7 @@ section{padding:70px 24px}.nav{padding:0 20px}.container{padding:0 24px}
 <li><a href='/pages/tumbling'>Tumbling</a></li>
 </ul>
 </li>
-<li><a href="about-dark.html">About</a></li>
+<li><a href="/pages/about">About</a></li>
 <li><a href='/pages/coaches-dark'>Coaches</a></li>
 <li><a class='active' href='/pages/contact-dark'>Contact</a></li>
 <li><a href="https://portal.iclasspro.com/csagymnastics" target="_blank" class="nav-cta">Customer Portal</a></li>
@@ -264,9 +265,12 @@ section{padding:70px 24px}.nav{padding:0 20px}.container{padding:0 24px}
 
 <!-- Map -->
 <div class="map-container reveal">
-<iframe 
-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3145.123456789!2d-122.0123456!3d37.9876543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s2231%20Commerce%20Avenue%2C%20Concord%2C%20CA%2094520!5e0!3m2!1sen!2sus!4v1234567890"
-allowfullscreen="" 
+<iframe
+src="https://maps.google.com/maps?q=2231+Commerce+Avenue+Suite+F+Concord+CA+94520&output=embed"
+width="100%"
+height="450"
+style="border:0;"
+allowfullscreen=""
 loading="lazy">
 </iframe>
 </div>
@@ -279,7 +283,7 @@ loading="lazy">
 <div class="footer-grid">
 <div>
 <div class="footer-brand">
-<img src="../images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
+<img src="/images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
 <div class="footer-brand-name">CAL STRONG</div>
 </div>
 <p class="footer-brand-desc">
@@ -290,7 +294,7 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 <div class="footer-col">
 <h4>Quick Links</h4>
 <ul>
-<li><a href="about-dark.html">About Us</a></li>
+<li><a href="/pages/about">About Us</a></li>
 <li><a href='/pages/programs-dark'>Programs</a></li>
 <li><a href='/pages/contact-dark'>Contact</a></li>
 <li><a href='/pages/trial-dark'>Start Trial</a></li>
@@ -358,7 +362,8 @@ window.addEventListener('scroll', () => {
 
 
 
+<script src="/js/main.js"></script>
 <!-- Atlas helper bot (shared) -->
-<script src="../js/atlas-widget.js" defer></script>
+<script src="/js/atlas-widget.js?v=20260930ge" defer></script>
 </body>
 </html>

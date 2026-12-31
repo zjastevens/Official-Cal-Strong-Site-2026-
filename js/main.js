@@ -386,8 +386,7 @@ function preloadImages(urls) {
 
 // Preload hero image and key visuals
 preloadImages([
-    'images/hero-bg.jpg',
-    'images/logo.png'
+    '/images/logo.png'
 ]);
 
 // ==========================================

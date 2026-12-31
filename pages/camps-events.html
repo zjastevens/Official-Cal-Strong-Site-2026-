@@ -94,21 +94,22 @@ section{padding:80px 40px}
 .hamburger{display:flex}
 }
 </style>
+<script src="../js/iclasspro-attribution.js" defer></script>
 </head>
 <body>
 
 <!-- Navigation -->
 <nav class="nav" id="mainNav">
-<a href="../index.html" class="nav-logo">
-<img src="../images/logo.png" alt="California Strong Athletics Logo" style="width: 70px; height: auto;">
+<a class='nav-logo' href='/'>
+<img src="/images/logo.png" alt="California Strong Athletics Logo" style="width: 70px; height: auto;">
 <div class="nav-logo-text">CAL STRONG<span>ATHLETICS</span></div>
 </a>
 <ul class="nav-links" id="navMenu">
-<li><a href="../index.html">Home</a></li>
-<li><a href="birthday-parties.html">Birthday Parties</a></li>
-<li><a href="camps-events.html">Camps & Events</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="contact.html">Contact</a></li>
+<li><a href='/'>Home</a></li>
+<li><a href='/pages/birthday-parties'>Birthday Parties</a></li>
+<li><a href='/pages/camps-events'>Camps & Events</a></li>
+<li><a href='/pages/about'>About</a></li>
+<li><a href='/pages/contact'>Contact</a></li>
 <li><a href="https://portal.iclasspro.com/csagymnastics" target="_blank" class="nav-cta">Customer Portal</a></li>
 </ul>
 <button class="hamburger" id="mobileMenuToggle" aria-label="Menu">
@@ -263,7 +264,7 @@ Questions about camps or events? Give us a call!
 <div class="footer-grid">
 <div>
 <div class="footer-brand">
-<img src="../images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
+<img src="/images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
 <div class="footer-brand-name">CAL STRONG</div>
 </div>
 <p class="footer-brand-desc">
@@ -274,10 +275,10 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 <div class="footer-col">
 <h4>Quick Links</h4>
 <ul>
-<li><a href="about.html">About Us</a></li>
-<li><a href="birthday-parties.html">Birthday Parties</a></li>
-<li><a href="camps-events.html">Camps & Events</a></li>
-<li><a href="contact.html">Contact</a></li>
+<li><a href='/pages/about'>About Us</a></li>
+<li><a href='/pages/birthday-parties'>Birthday Parties</a></li>
+<li><a href='/pages/camps-events'>Camps & Events</a></li>
+<li><a href='/pages/contact'>Contact</a></li>
 <li><a href="https://portal.iclasspro.com/csagymnastics">Start Trial</a></li>
 </ul>
 </div>
@@ -285,10 +286,10 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 <div class="footer-col">
 <h4>Programs</h4>
 <ul>
-<li><a href="kinder-gym.html">Kinder Gym</a></li>
-<li><a href="boys-rec.html">Boys Rec</a></li>
-<li><a href="girls-rec.html">Girls Rec</a></li>
-<li><a href="tumbling.html">Tumbling</a></li>
+<li><a href='/pages/kinder-gym'>Kinder Gym</a></li>
+<li><a href='/pages/boys-rec'>Boys Rec</a></li>
+<li><a href='/pages/girls-rec'>Girls Rec</a></li>
+<li><a href='/pages/tumbling'>Tumbling</a></li>
 </ul>
 </div>
 
@@ -311,23 +312,8 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 </div>
 </footer>
 
-<script>
-window.addEventListener('scroll', function() {
-    const nav = document.getElementById('mainNav');
-    if (window.pageYOffset > 50) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
-    }
-});
-
-document.getElementById('mobileMenuToggle').addEventListener('click', function() {
-    document.getElementById('navMenu').classList.toggle('active');
-    this.classList.toggle('active');
-});
-</script>
-
+<script src="/js/main.js"></script>
 <!-- Atlas helper bot (shared) -->
-<script src="../js/atlas-widget.js" defer></script>
+<script src="/js/atlas-widget.js?v=20260930ge" defer></script>
 </body>
 </html>

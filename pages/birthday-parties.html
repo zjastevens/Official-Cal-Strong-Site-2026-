@@ -95,13 +95,14 @@ section{padding:80px 40px}
 .hamburger{display:flex}
 }
 </style>
+<script src="../js/iclasspro-attribution.js" defer></script>
 </head>
 <body>
 
 <!-- Navigation -->
 <nav class="nav" id="mainNav">
 <a class='nav-logo' href='/'>
-<img src="../images/logo.png" alt="California Strong Athletics Logo" style="width: 70px; height: auto;">
+<img src="/images/logo.png" alt="California Strong Athletics Logo" style="width: 70px; height: auto;">
 <div class="nav-logo-text">CAL STRONG<span>ATHLETICS</span></div>
 </a>
 <ul class="nav-links" id="navMenu">
@@ -244,7 +245,7 @@ Need help? Call us at <a href="tel:+19258265690" style="color:var(--green-bright
 <div class="footer-grid">
 <div>
 <div class="footer-brand">
-<img src="../images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
+<img src="/images/logo.png" alt="Cal Strong Logo" style="width: 50px; height: auto;">
 <div class="footer-brand-name">CAL STRONG</div>
 </div>
 <p class="footer-brand-desc">
@@ -293,27 +294,9 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 </div>
 </footer>
 
-<script>
-window.addEventListener('scroll', function() {
-    const nav = document.getElementById('mainNav');
-    if (window.pageYOffset > 50) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
-    }
-});
-
-document.getElementById('mobileMenuToggle').addEventListener('click', function() {
-    document.getElementById('navMenu').classList.toggle('active');
-    this.classList.toggle('active');
-});
-</script>
-
-
-
-<script src="../js/main.js"></script>
+<script src="/js/main.js"></script>
 
 <!-- Atlas helper bot (shared) -->
-<script src="../js/atlas-widget.js" defer></script>
+<script src="/js/atlas-widget.js?v=20260930ge" defer></script>
 </body>
 </html>
