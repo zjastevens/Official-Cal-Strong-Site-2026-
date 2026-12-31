@@ -49,7 +49,6 @@ body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);
 .btn:hover{background:var(--green-bright);transform:translateY(-2px);box-shadow:0 8px 30px rgba(45,140,60,.4)}
 .schedule-embed{margin:50px 0;background:var(--dark2);border:1px solid rgba(45,140,60,.15);border-radius:20px;padding:40px}
 .schedule-embed h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;text-align:center;margin-bottom:30px;color:var(--green-bright)}
-.schedule-embed iframe{width:100%;min-height:600px;border:none;border-radius:12px}
 @media(max-width:768px){.nav-links{display:none}.program-meta{flex-direction:column;gap:16px;align-items:center}.skills-grid{grid-template-columns:1fr}.content-section{padding:60px 24px}}
 /* Atlas Handstand Animation */
 .atlas-handstand-animation{position:fixed;bottom:0;left:20px;width:180px;height:180px;z-index:9997;pointer-events:none}
@@ -229,7 +228,10 @@ body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);
 </div>
 <div class="schedule-embed">
 <h3>Available Class Times</h3>
-<iframe src="https://portal.iclasspro.com/csagymnastics/classes?genders=1,2&programs=62" width="100%" height="800" frameborder="0" style="border: none; border-radius: 12px;"></iframe>
+<div class="portal-cta" style="text-align:center;padding:40px 24px">
+<p style="color:#bbb;font-size:1.05rem;margin:0 0 24px">Pick a day and time, then enroll in our parent portal.</p>
+<a href="https://portal.iclasspro.com/csagymnastics/classes?genders=1,2&amp;programs=62" target="_blank" rel="noopener" style="display:inline-block;background:#2d8c3c;color:#fff;padding:16px 32px;border-radius:12px;font-weight:700;letter-spacing:1px;text-decoration:none">See Boys Rec class times</a>
+</div>
 </div>
 <div style="text-align:center;margin:60px 0">
 <p style="font-size:1.2rem;color:var(--gray-light);margin-bottom:24px">Ready to build a champion?</p>

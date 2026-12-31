@@ -274,6 +274,14 @@ section{padding:70px 24px}.nav{padding:0 20px}
 .cs{width:42px;height:42px;border-radius:12px;background:var(--green);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
 .cs:hover{background:var(--green-bright)}.cs svg{width:18px;height:18px;fill:white}
 .cf{text-align:center;padding:7px;font-size:.6rem;color:#333;letter-spacing:1px;text-transform:uppercase;font-weight:600;border-top:1px solid rgba(255,255,255,.02)}.cf span{color:var(--green)}
+/* Keep everything inside the screen on phones, so the menu button stays visible */
+@media(max-width:640px){
+.hero-content{width:100%;min-width:0}
+.hero-buttons .btn{max-width:100%;white-space:normal;flex-wrap:wrap;justify-content:center}
+.section-title span{overflow-wrap:anywhere}
+.value-card{min-width:0;overflow-wrap:anywhere}
+a[href*="instagram.com"]{max-width:100%;overflow-wrap:anywhere}
+}
 @media(max-width:480px){.atlas-chat{width:calc(100vw - 16px);right:8px;bottom:96px;height:calc(100vh - 120px)}.atlas-toggle{width:58px;height:58px;bottom:18px;right:14px}.atlas-handstand-animation{width:120px;height:120px;left:10px;bottom:0}}
 </style>
 <script src="js/iclasspro-attribution.js" defer></script>
@@ -704,8 +712,8 @@ Gymnastics builds all of this faster and more completely than any other sport. I
 
 <div style="display:flex;gap:40px;margin-top:50px;align-items:start;flex-wrap:wrap">
 <!-- Photo Left -->
-<div style="flex:0 0 450px;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(45,140,60,.2);box-shadow:0 20px 60px rgba(0,0,0,.4)">
-<img src="/.netlify/images?url=/images/gym-photos/kindergym-homepage.jpg&w=1000&q=72" alt="KinderGym students" loading="lazy" decoding="async" style="width:100%;height:550px;object-fit:cover;display:block">
+<div style="flex:0 1 450px;min-width:0;max-width:100%;position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(45,140,60,.2);box-shadow:0 20px 60px rgba(0,0,0,.4)">
+<img src="/images/gym-photos/kinder-gym-bars.jpg" alt="KinderGym students" loading="lazy" decoding="async" style="width:100%;height:550px;object-fit:cover;display:block">
 </div>
 
 <!-- Benefit Cards Right -->
@@ -1010,7 +1018,7 @@ Where champions are built, one skill at a time. Serving the Concord community wi
 
 
 <script src="js/main.js"></script>
-<script src="js/class-finder-v2.js?v=20260923" defer></script>
+<script src="js/class-finder-v2.js?v=20261230wf" defer></script>
 
 
 <!-- Atlas helper bot (shared) -->

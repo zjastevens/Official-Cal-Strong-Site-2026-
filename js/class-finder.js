@@ -206,7 +206,7 @@ function displayResults(matches, age, gender) {
                 <div style="font-size: 3rem; margin-bottom: 16px;">🤔</div>
                 <h4 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; margin-bottom: 12px;">No exact matches found</h4>
                 <p style="color: var(--gray); margin-bottom: 24px;">That's unusual! Let's find the perfect class for you.</p>
-                <a href="pages/contact.html" class="btn btn-primary">Contact Us for Guidance</a>
+                <a href="/pages/contact" class="btn btn-primary">Contact Us for Guidance</a>
             </div>
         `;
     } else {
@@ -222,26 +222,22 @@ function displayResults(matches, age, gender) {
         resultsGrid.innerHTML = `
             <div style="margin-bottom: 30px; text-align: center;">
                 <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; color: var(--green-bright); margin-bottom: 12px;">
-                    Perfect! Here are available ${programNames} classes:
+                    Best match: ${programNames}
                 </h3>
                 <p style="color: var(--gray); font-size: 0.95rem;">
-                    Select a class below to enroll. All classes shown are ${matches[0].ageRange} with USAG-certified coaches.
+                    Pick a day and time, then enroll in our parent portal. Every class is taught by USAG-certified coaches.
                 </p>
             </div>
-            <div style="background: var(--dark); border-radius: 16px; overflow: hidden; border: 1px solid rgba(45,140,60,.15);">
-                <iframe 
-                    src="${portalURL}" 
-                    width="100%" 
-                    height="700" 
-                    frameborder="0" 
-                    style="border: none; display: block;">
-                </iframe>
+            <div style="text-align: center;">
+                <a href="${portalURL}" target="_blank" rel="noopener" class="btn btn-primary" style="display: inline-block; background: #2d8c3c; color: #fff; padding: 16px 32px; border-radius: 12px; font-weight: 700; text-decoration: none;">
+                    See Class Times &amp; Enroll
+                </a>
             </div>
             <div style="text-align: center; margin-top: 30px;">
                 <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 16px;">
                     Need help choosing? We're here to guide you!
                 </p>
-                <a href="pages/contact.html" class="btn btn-outline" style="background: transparent; border: 2px solid rgba(255,255,255,.15); color: var(--white); padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: inline-block; transition: all 0.3s;">
+                <a href="/pages/contact" class="btn btn-outline" style="background: transparent; border: 2px solid rgba(255,255,255,.15); color: var(--white); padding: 12px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.5px; display: inline-block; transition: all 0.3s;">
                     Contact Us for Help
                 </a>
             </div>

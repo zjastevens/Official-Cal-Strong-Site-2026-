@@ -1,5 +1,6 @@
 // Cal Strong Family Class Finder v2
-// Fetches /finder-data.json for live enrollment counts, then initialises the UI.
+// Reads live openings from iClassPro through /api/class-openings, then initialises the UI.
+// If that is unavailable, classes are still listed, without a number of open spots.
 
 (function() {
 'use strict';
@@ -15,6 +16,13 @@ function toMin(t) {
 var BASE_URL = 'https://portal.iclasspro.com/csagymnastics/class-details/';
 function classUrl(id) { return BASE_URL + id; }
 
+// c.open: number = live openings, null = not known right now
+function hasRoom(c) { return c.open === null || c.open > 0; }
+function spotsText(c) {
+  if (c.open === null) return 'See openings in portal';
+  return c.open <= 3 ? '🔥 ' + c.open + ' left' : c.open + ' spots open';
+}
+
 var PROGRAMS = {
   'parent-tot-infant': {
     label: 'Parent & Tot', sublabel: 'Under 1.5 yrs',
@@ -24,138 +32,135 @@ var PROGRAMS = {
   'parent-tot': {
     label: 'Parent & Tot', sublabel: '1.5–3.5 yrs',
     classes: [
-      { day:'Wed', time:'4:20PM–5:05PM',  start:toMin('4:20PM'),  end:toMin('5:05PM'),  open:4, classId:311, name:'Parent & Tot' },
-      { day:'Thu', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:4, classId:423, name:'Parent & Tot' },
-      { day:'Sat', time:'8:00AM–8:45AM',  start:toMin('8:00AM'),  end:toMin('8:45AM'),  open:5, classId:418, name:'Parent & Tot' },
-      { day:'Sat', time:'8:50AM–9:35AM',  start:toMin('8:50AM'),  end:toMin('9:35AM'),  open:1, classId:420, name:'Parent & Tot' }
+      { day:'Wed', time:'4:20PM–5:05PM',  start:toMin('4:20PM'),  end:toMin('5:05PM'),  open:null, classId:311, name:'Parent & Tot' },
+      { day:'Thu', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:null, classId:423, name:'Parent & Tot' },
+      { day:'Sat', time:'8:00AM–8:45AM',  start:toMin('8:00AM'),  end:toMin('8:45AM'),  open:null, classId:418, name:'Parent & Tot' },
+      { day:'Sat', time:'8:50AM–9:35AM',  start:toMin('8:50AM'),  end:toMin('9:35AM'),  open:null, classId:420, name:'Parent & Tot' }
     ]
   },
   'kindergym-1': {
     label: 'KinderGym 1', sublabel: '3.5–4.5 yrs',
     classes: [
-      { day:'Wed', time:'3:30PM–4:15PM',  start:toMin('3:30PM'),  end:toMin('4:15PM'),  open:3, classId:427, name:'KinderGym 1' },
-      { day:'Thu', time:'4:50PM–5:35PM',  start:toMin('4:50PM'),  end:toMin('5:35PM'),  open:1, classId:414, name:'KinderGym 1' },
-      { day:'Fri', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:5, classId:415, name:'KinderGym 1' },
-      { day:'Sat', time:'8:00AM–8:45AM',  start:toMin('8:00AM'),  end:toMin('8:45AM'),  open:2, classId:417, name:'KinderGym 1' },
-      { day:'Sat', time:'8:50AM–9:35AM',  start:toMin('8:50AM'),  end:toMin('9:35AM'),  open:0, classId:419, name:'KinderGym 1' },
-      { day:'Sat', time:'9:40AM–10:25AM', start:toMin('9:40AM'),  end:toMin('10:25AM'), open:3, classId:421, name:'KinderGym 1' }
+      { day:'Wed', time:'3:30PM–4:15PM',  start:toMin('3:30PM'),  end:toMin('4:15PM'),  open:null, classId:427, name:'KinderGym 1' },
+      { day:'Thu', time:'4:50PM–5:35PM',  start:toMin('4:50PM'),  end:toMin('5:35PM'),  open:null, classId:414, name:'KinderGym 1' },
+      { day:'Fri', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:null, classId:415, name:'KinderGym 1' },
+      { day:'Sat', time:'8:00AM–8:45AM',  start:toMin('8:00AM'),  end:toMin('8:45AM'),  open:null, classId:417, name:'KinderGym 1' },
+      { day:'Sat', time:'8:50AM–9:35AM',  start:toMin('8:50AM'),  end:toMin('9:35AM'),  open:null, classId:419, name:'KinderGym 1' }
     ]
   },
   'kindergym-2': {
     label: 'KinderGym 2', sublabel: '4.5–5.5 yrs',
     classes: [
-      { day:'Tue', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:1, classId:411, name:'KinderGym 2' },
-      { day:'Tue', time:'4:50PM–5:35PM',  start:toMin('4:50PM'),  end:toMin('5:35PM'),  open:3, classId:412, name:'KinderGym 2' },
-      { day:'Thu', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:1, classId:413, name:'KinderGym 2' },
-      { day:'Fri', time:'4:50PM–5:35PM',  start:toMin('4:50PM'),  end:toMin('5:35PM'),  open:2, classId:416, name:'KinderGym 2' },
-      { day:'Sat', time:'10:40AM–11:25AM',start:toMin('10:40AM'), end:toMin('11:25AM'), open:6, classId:491, name:'KinderGym 2' }
+      { day:'Tue', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:null, classId:411, name:'KinderGym 2' },
+      { day:'Tue', time:'4:50PM–5:35PM',  start:toMin('4:50PM'),  end:toMin('5:35PM'),  open:null, classId:412, name:'KinderGym 2' },
+      { day:'Thu', time:'4:00PM–4:45PM',  start:toMin('4:00PM'),  end:toMin('4:45PM'),  open:null, classId:413, name:'KinderGym 2' },
+      { day:'Fri', time:'4:50PM–5:35PM',  start:toMin('4:50PM'),  end:toMin('5:35PM'),  open:null, classId:416, name:'KinderGym 2' },
+      { day:'Sat', time:'10:40AM–11:25AM',start:toMin('10:40AM'), end:toMin('11:25AM'), open:null, classId:491, name:'KinderGym 2' }
     ]
   },
   'kindergym-3': {
     label: 'KinderGym 3', sublabel: '5.5–6.5 yrs',
     classes: [
-      { day:'Fri', time:'5:40PM–6:25PM',  start:toMin('5:40PM'),  end:toMin('6:25PM'),  open:5, classId:468, name:'KinderGym 3' }
+      { day:'Tue', time:'5:00PM–5:45PM',  start:toMin('5:00PM'),  end:toMin('5:45PM'),  open:null, classId:481, name:'KinderGym 3' },
+      { day:'Fri', time:'5:40PM–6:25PM',  start:toMin('5:40PM'),  end:toMin('6:25PM'),  open:null, classId:468, name:'KinderGym 3' }
     ]
   },
   'girls-beg': {
     label: 'Girls Gymnastics Lvl 1', sublabel: '5.5–8.5 yrs',
     classes: [
-      { day:'Mon', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:0, classId:330, name:'Girls Level 1' },
-      { day:'Mon', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:5, classId:331, name:'Girls Level 1' },
-      { day:'Tue', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:7, classId:335, name:'Girls Level 1' },
-      { day:'Tue', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:8, classId:305, name:'Girls Level 1' },
-      { day:'Tue', time:'5:40PM–6:50PM',  start:toMin('5:40PM'),  end:toMin('6:50PM'),  open:3, classId:426, name:'Girls Level 1' },
-      { day:'Wed', time:'3:30PM–4:40PM',  start:toMin('3:30PM'),  end:toMin('4:40PM'),  open:6, classId:340, name:'Girls Level 1' },
-      { day:'Wed', time:'4:45PM–5:55PM',  start:toMin('4:45PM'),  end:toMin('5:55PM'),  open:8, classId:483, name:'Girls Level 1' },
-      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:1, classId:446, name:'Girls Level 1' },
-      { day:'Thu', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:5, classId:293, name:'Girls Level 1' },
-      { day:'Thu', time:'5:45PM–6:55PM',  start:toMin('5:45PM'),  end:toMin('6:55PM'),  open:4, classId:294, name:'Girls Level 1' },
-      { day:'Sat', time:'8:00AM–9:10AM',  start:toMin('8:00AM'),  end:toMin('9:10AM'),  open:4, classId:356, name:'Girls Level 1' },
-      { day:'Sat', time:'10:00AM–11:10AM',start:toMin('10:00AM'), end:toMin('11:10AM'), open:4, classId:357, name:'Girls Level 1' },
-      { day:'Sat', time:'11:15AM–12:25PM',start:toMin('11:15AM'), end:toMin('12:25PM'), open:1, classId:358, name:'Girls Level 1' }
+      { day:'Mon', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:330, name:'Girls Level 1' },
+      { day:'Mon', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:null, classId:331, name:'Girls Level 1' },
+      { day:'Tue', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:335, name:'Girls Level 1' },
+      { day:'Tue', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:null, classId:305, name:'Girls Level 1' },
+      { day:'Tue', time:'5:40PM–6:50PM',  start:toMin('5:40PM'),  end:toMin('6:50PM'),  open:null, classId:426, name:'Girls Level 1' },
+      { day:'Wed', time:'3:30PM–4:40PM',  start:toMin('3:30PM'),  end:toMin('4:40PM'),  open:null, classId:340, name:'Girls Level 1' },
+      { day:'Wed', time:'4:45PM–5:55PM',  start:toMin('4:45PM'),  end:toMin('5:55PM'),  open:null, classId:483, name:'Girls Level 1' },
+      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:null, classId:446, name:'Girls Level 1' },
+      { day:'Thu', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:293, name:'Girls Level 1' },
+      { day:'Thu', time:'5:45PM–6:55PM',  start:toMin('5:45PM'),  end:toMin('6:55PM'),  open:null, classId:294, name:'Girls Level 1' },
+      { day:'Fri', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:466, name:'Girls Level 1' },
+      { day:'Sat', time:'8:00AM–9:10AM',  start:toMin('8:00AM'),  end:toMin('9:10AM'),  open:null, classId:356, name:'Girls Level 1' },
+      { day:'Sat', time:'10:00AM–11:10AM',start:toMin('10:00AM'), end:toMin('11:10AM'), open:null, classId:357, name:'Girls Level 1' },
+      { day:'Sat', time:'11:15AM–12:25PM',start:toMin('11:15AM'), end:toMin('12:25PM'), open:null, classId:358, name:'Girls Level 1' }
     ]
   },
   'girls-int': {
     label: 'Girls Gymnastics Lvl 2', sublabel: 'By evaluation (6+ yrs)',
     evalRequired: true,
     classes: [
-      { day:'Tue', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:2, classId:368, name:'Girls Level 2' },
-      { day:'Tue', time:'5:50PM–7:00PM',  start:toMin('5:50PM'),  end:toMin('7:00PM'),  open:8, classId:482, name:'Girls Level 2' },
-      { day:'Wed', time:'4:45PM–5:55PM',  start:toMin('4:45PM'),  end:toMin('5:55PM'),  open:1, classId:342, name:'Girls Level 2' },
-      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:5, classId:447, name:'Girls Level 2' },
-      { day:'Thu', time:'4:00PM–5:10PM',  start:toMin('4:00PM'),  end:toMin('5:10PM'),  open:4, classId:425, name:'Girls Level 2' },
-      { day:'Thu', time:'5:45PM–6:55PM',  start:toMin('5:45PM'),  end:toMin('6:55PM'),  open:0, classId:380, name:'Girls Level 2' },
-      { day:'Fri', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:8, classId:478, name:'Girls Level 2' },
-      { day:'Fri', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:3, classId:464, name:'Girls Level 2' },
-      { day:'Sat', time:'9:00AM–10:10AM', start:toMin('9:00AM'),  end:toMin('10:10AM'), open:3, classId:442, name:'Girls Level 2' },
-      { day:'Sat', time:'10:00AM–11:10AM',start:toMin('10:00AM'), end:toMin('11:10AM'), open:3, classId:359, name:'Girls Level 2' },
-      { day:'Sat', time:'10:00AM–11:10AM',start:toMin('10:00AM'), end:toMin('11:10AM'), open:8, classId:489, name:'Girls Level 2' }
+      { day:'Tue', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:null, classId:368, name:'Girls Level 2' },
+      { day:'Tue', time:'5:50PM–7:00PM',  start:toMin('5:50PM'),  end:toMin('7:00PM'),  open:null, classId:482, name:'Girls Level 2' },
+      { day:'Wed', time:'4:45PM–5:55PM',  start:toMin('4:45PM'),  end:toMin('5:55PM'),  open:null, classId:342, name:'Girls Level 2' },
+      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:null, classId:447, name:'Girls Level 2' },
+      { day:'Thu', time:'4:00PM–5:10PM',  start:toMin('4:00PM'),  end:toMin('5:10PM'),  open:null, classId:425, name:'Girls Level 2' },
+      { day:'Thu', time:'5:45PM–6:55PM',  start:toMin('5:45PM'),  end:toMin('6:55PM'),  open:null, classId:380, name:'Girls Level 2' },
+      { day:'Fri', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:478, name:'Girls Level 2' },
+      { day:'Fri', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:null, classId:464, name:'Girls Level 2' },
+      { day:'Sat', time:'9:00AM–10:10AM', start:toMin('9:00AM'),  end:toMin('10:10AM'), open:null, classId:442, name:'Girls Level 2' },
+      { day:'Sat', time:'10:00AM–11:10AM',start:toMin('10:00AM'), end:toMin('11:10AM'), open:null, classId:359, name:'Girls Level 2' }
     ]
   },
   'boys-beg': {
     label: 'Boys Gymnastics Lvl 1', sublabel: '5.5–8.5 yrs',
     classes: [
-      { day:'Mon', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:5, classId:329, name:'Boys Level 1' },
-      { day:'Tue', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:4, classId:334, name:'Boys Level 1' },
-      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:8, classId:485, name:'Boys Level 1' },
-      { day:'Thu', time:'5:45PM–6:55PM',  start:toMin('5:45PM'),  end:toMin('6:55PM'),  open:6, classId:475, name:'Boys Level 1' },
-      { day:'Fri', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:3, classId:459, name:'Boys Level 1' },
-      { day:'Sat', time:'8:00AM–9:10AM',  start:toMin('8:00AM'),  end:toMin('9:10AM'),  open:6, classId:441, name:'Boys Level 1' },
-      { day:'Sat', time:'9:00AM–10:10AM', start:toMin('9:00AM'),  end:toMin('10:10AM'), open:3, classId:353, name:'Boys Level 1' },
-      { day:'Sat', time:'11:15AM–12:25PM',start:toMin('11:15AM'), end:toMin('12:25PM'), open:6, classId:354, name:'Boys Level 1' }
+      { day:'Mon', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:329, name:'Boys Level 1' },
+      { day:'Tue', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:334, name:'Boys Level 1' },
+      { day:'Thu', time:'4:00PM–5:10PM',  start:toMin('4:00PM'),  end:toMin('5:10PM'),  open:null, classId:475, name:'Boys Level 1' },
+      { day:'Fri', time:'3:45PM–4:55PM',  start:toMin('3:45PM'),  end:toMin('4:55PM'),  open:null, classId:459, name:'Boys Level 1' },
+      { day:'Sat', time:'8:00AM–9:10AM',  start:toMin('8:00AM'),  end:toMin('9:10AM'),  open:null, classId:441, name:'Boys Level 1' },
+      { day:'Sat', time:'9:00AM–10:10AM', start:toMin('9:00AM'),  end:toMin('10:10AM'), open:null, classId:353, name:'Boys Level 1' },
+      { day:'Sat', time:'11:15AM–12:25PM',start:toMin('11:15AM'), end:toMin('12:25PM'), open:null, classId:354, name:'Boys Level 1' }
     ]
   },
   'boys-int': {
     label: 'Boys Gymnastics Lvl 2', sublabel: 'By evaluation (6+ yrs)',
     evalRequired: true,
     classes: [
-      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:5, classId:445, name:'Boys Level 2' },
-      { day:'Fri', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:3, classId:460, name:'Boys Level 2' },
-      { day:'Sat', time:'10:00AM–11:00AM',start:toMin('10:00AM'), end:toMin('11:00AM'), open:4, classId:490, name:'Boys Level 2' }
+      { day:'Wed', time:'6:15PM–7:25PM',  start:toMin('6:15PM'),  end:toMin('7:25PM'),  open:null, classId:445, name:'Boys Level 2' },
+      { day:'Fri', time:'5:00PM–6:10PM',  start:toMin('5:00PM'),  end:toMin('6:10PM'),  open:null, classId:460, name:'Boys Level 2' },
+      { day:'Sat', time:'10:00AM–11:00AM',start:toMin('10:00AM'), end:toMin('11:00AM'), open:null, classId:490, name:'Boys Level 2' }
     ]
   },
   'boys-rec3': {
     label: 'Boys Gymnastics Lvl 3', sublabel: '8.5–14 yrs',
     evalRequired: true, inviteOnly: true,
     classes: [
-      { day:'Thu', time:'5:30PM–7:00PM',  start:toMin('5:30PM'),  end:toMin('7:00PM'),  open:1, classId:345, name:'Boys Level 3' },
-      { day:'Fri', time:'5:00PM–6:30PM',  start:toMin('5:00PM'),  end:toMin('6:30PM'),  open:1, classId:462, name:'Boys Level 3' },
-      { day:'Sat', time:'11:15AM–12:45PM',start:toMin('11:15AM'), end:toMin('12:45PM'), open:5, classId:355, name:'Boys Level 3' }
+      { day:'Thu', time:'5:30PM–7:00PM',  start:toMin('5:30PM'),  end:toMin('7:00PM'),  open:null, classId:345, name:'Boys Level 3' },
+      { day:'Fri', time:'5:00PM–6:30PM',  start:toMin('5:00PM'),  end:toMin('6:30PM'),  open:null, classId:462, name:'Boys Level 3' },
+      { day:'Sat', time:'11:15AM–12:45PM',start:toMin('11:15AM'), end:toMin('12:45PM'), open:null, classId:355, name:'Boys Level 3' }
     ]
   },
   'girls-rec3': {
     label: 'Girls Gymnastics Lvl 3', sublabel: '8.5–14 yrs',
     evalRequired: true, inviteOnly: true,
     classes: [
-      { day:'Mon', time:'5:00PM–6:30PM',  start:toMin('5:00PM'),  end:toMin('6:30PM'),  open:1, classId:476, name:'Girls Level 3' },
-      { day:'Fri', time:'5:00PM–6:30PM',  start:toMin('5:00PM'),  end:toMin('6:30PM'),  open:1, classId:463, name:'Girls Level 3' }
+      { day:'Mon', time:'5:00PM–6:30PM',  start:toMin('5:00PM'),  end:toMin('6:30PM'),  open:null, classId:476, name:'Girls Level 3' },
+      { day:'Thu', time:'4:00PM–5:30PM',  start:toMin('4:00PM'),  end:toMin('5:30PM'),  open:null, classId:471, name:'Girls Level 3' },
+      { day:'Fri', time:'5:00PM–6:30PM',  start:toMin('5:00PM'),  end:toMin('6:30PM'),  open:null, classId:463, name:'Girls Level 3' }
     ]
   },
   'tumbling-beg': {
     label: 'Tumbling Cubs & Bears', sublabel: '5.5+ yrs',
     classes: [
-      { day:'Tue', time:'4:00PM–5:00PM',  start:toMin('4:00PM'),  end:toMin('5:00PM'),  open:8, classId:480, name:'Tumbling Bears', evalRequired:true },
-      { day:'Wed', time:'3:30PM–4:30PM',  start:toMin('3:30PM'),  end:toMin('4:30PM'),  open:8, classId:486, name:'Tumbling Bears', evalRequired:true },
-      { day:'Wed', time:'5:10PM–6:10PM',  start:toMin('5:10PM'),  end:toMin('6:10PM'),  open:6, classId:474, name:'Beginner Tumbling' },
-      { day:'Sat', time:'9:00AM–10:00AM', start:toMin('9:00AM'),  end:toMin('10:00AM'), open:8, classId:488, name:'Tumbling Cubs' },
-      { day:'Sat', time:'10:00AM–11:00AM',start:toMin('10:00AM'), end:toMin('11:00AM'), open:1, classId:366, name:'Tumbling Bears', evalRequired:true },
-      { day:'Sat', time:'10:00AM–11:00AM',start:toMin('10:00AM'), end:toMin('11:00AM'), open:8, classId:490, name:'Tumbling Cubs' }
+      { day:'Tue', time:'4:00PM–5:00PM',  start:toMin('4:00PM'),  end:toMin('5:00PM'),  open:null, classId:480, name:'Tumbling Bears', evalRequired:true },
+      { day:'Wed', time:'3:30PM–4:30PM',  start:toMin('3:30PM'),  end:toMin('4:30PM'),  open:null, classId:486, name:'Tumbling Bears', evalRequired:true },
+      { day:'Sat', time:'9:00AM–10:00AM', start:toMin('9:00AM'),  end:toMin('10:00AM'), open:null, classId:488, name:'Tumbling Cubs' },
+      { day:'Sat', time:'10:00AM–11:00AM',start:toMin('10:00AM'), end:toMin('11:00AM'), open:null, classId:366, name:'Tumbling Bears', evalRequired:true }
     ]
   },
   'tumbling-int': {
     label: 'Intermediate Tumbling', sublabel: '5.5+ yrs',
     evalRequired: true,
     classes: [
-      { day:'Mon', time:'7:00PM–8:00PM',  start:toMin('7:00PM'),  end:toMin('8:00PM'),  open:10, classId:443, name:'Intermediate Tumbling' },
-      { day:'Tue', time:'7:00PM–8:00PM',  start:toMin('7:00PM'),  end:toMin('8:00PM'),  open:2,  classId:444, name:'Intermediate Tumbling' },
-      { day:'Thu', time:'7:00PM–8:00PM',  start:toMin('7:00PM'),  end:toMin('8:00PM'),  open:6,  classId:347, name:'Intermediate Tumbling' }
+      { day:'Mon', time:'7:00PM–8:00PM',  start:toMin('7:00PM'),  end:toMin('8:00PM'),  open:null, classId:443, name:'Intermediate Tumbling' },
+      { day:'Tue', time:'7:00PM–8:00PM',  start:toMin('7:00PM'),  end:toMin('8:00PM'),  open:null,  classId:444, name:'Intermediate Tumbling' },
+      { day:'Thu', time:'7:00PM–8:00PM',  start:toMin('7:00PM'),  end:toMin('8:00PM'),  open:null,  classId:347, name:'Intermediate Tumbling' }
     ]
   },
   'tumbling-hs': {
     label: 'HS Cheer Tumbling', sublabel: '13+ yrs',
     evalRequired: true,
     classes: [
-      { day:'Wed', time:'7:30PM–9:00PM',  start:toMin('7:30PM'),  end:toMin('9:00PM'),  open:12, classId:487, name:'HS Cheer Tumbling' }
     ]
   }
 };
@@ -308,7 +313,7 @@ function getAlsoAvailable(validKids) {
     ? ['boys-beg', 'boys-int', 'boys-rec3']
     : ['girls-beg', 'girls-int', 'girls-rec3'];
   var all = gymProgs.concat(['tumbling-beg', 'tumbling-int']);
-  return all.filter(function(pid) { return pid !== primaryPid; });
+  return all.filter(function(pid) { return pid !== primaryPid && PROGRAMS[pid].classes.length > 0; });
 }
 
 function renderAlsoAvailable(validKids) {
@@ -325,7 +330,7 @@ function renderAlsoAvailable(validKids) {
       ? '<span class="avail-badge eval-badge">EVAL REQUIRED</span>'
       : '<span class="avail-badge open-badge">OPEN ENROLLMENT</span>';
 
-    var openClasses = prog.classes.filter(function(c) { return c.open > 0; });
+    var openClasses = prog.classes.filter(hasRoom);
 
     // For mixed programs (tumbling-beg), split eval vs open
     var evalClasses = openClasses.filter(function(c) { return c.evalRequired; });
@@ -346,7 +351,7 @@ function renderAlsoAvailable(validKids) {
       if (classes.length === 0) return '';
       var rows = '';
       classes.forEach(function(c) {
-        var spots = c.open <= 3 ? '🔥 ' + c.open + ' left' : c.open + ' spots open';
+        var spots = spotsText(c);
         var btn = requiresEval
           ? '<a href="' + classUrl(c.classId) + '" class="avail-enroll-btn eval-btn">Request Eval ↗</a>'
           : '<a href="' + classUrl(c.classId) + '" class="avail-enroll-btn">Enroll ↗</a>';
@@ -384,7 +389,7 @@ function renderAlsoAvailable(validKids) {
 }
 
 function renderClassRow(c, requiresEval) {
-  var spots = c.open <= 3 ? '🔥 ' + c.open + ' left' : c.open + ' spots open';
+  var spots = spotsText(c);
   var btn = requiresEval
     ? '<a href="' + classUrl(c.classId) + '" class="avail-enroll-btn eval-btn">Request Eval ↗</a>'
     : '<a href="' + classUrl(c.classId) + '" class="avail-enroll-btn">Enroll ↗</a>';
@@ -419,7 +424,7 @@ function renderAllPrograms(gender, primaryPid, ageVal) {
   document.getElementById('cf-discount-banner').classList.toggle('visible', false);
   document.getElementById('cf-writedown-reminder').classList.toggle('visible', true);
 
-  var allProgs = getProgramsForAge(ageVal, gender);
+  var allProgs = getProgramsForAge(ageVal, gender).filter(function(pid) { return PROGRAMS[pid].classes.length > 0; });
 
   var html = '';
   allProgs.forEach(function(pid) {
@@ -430,7 +435,7 @@ function renderAllPrograms(gender, primaryPid, ageVal) {
       ? '<span class="avail-badge eval-badge">EVAL REQUIRED</span>'
       : '<span class="avail-badge open-badge">OPEN ENROLLMENT</span>';
 
-    var openClasses = prog.classes.filter(function(c) { return c.open > 0; });
+    var openClasses = prog.classes.filter(hasRoom);
 
     html += '<div class="avail-program-card' + (isPrimary ? ' primary-program' : '') + '">';
     html += '<div class="avail-program-header"><div class="avail-program-info">';
@@ -464,6 +469,10 @@ function renderAllPrograms(gender, primaryPid, ageVal) {
     html += '</div>';
   });
 
+  if (!html) {
+    html = '<div class="no-results"><p>No classes are listed for this age right now. <a href="/pages/contact" style="color:var(--green)">Contact us</a> and we\'ll help you find a spot.</p></div>';
+  }
+
   content.innerHTML = html;
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -485,7 +494,7 @@ function cfFindCombos() {
   DAY_ORDER.forEach(function(d){ byDay[d] = []; });
   DAY_ORDER.forEach(function(day){
     var kidsOnDay = progIds.map(function(pid){
-      return PROGRAMS[pid].classes.filter(function(c){ return c.day === day && c.open > 0; });
+      return PROGRAMS[pid].classes.filter(function(c){ return c.day === day && hasRoom(c); });
     });
     if (kidsOnDay.some(function(arr){ return arr.length === 0; })) return;
     var combos = cartesian(kidsOnDay);
@@ -674,25 +683,36 @@ window.cfFindCombos = cfFindCombos;
 window.cfToggleWaitlist = cfToggleWaitlist;
 window.cfToggleMore = cfToggleMore;
 
-// Boot: fetch live enrollment data, then init UI
-function init() {
-  fetch('/finder-data.json?v=' + (new Date()).toISOString().slice(0,10).replace(/-/g,''))
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if (!data.open) return;
-      Object.keys(PROGRAMS).forEach(function(pid){
-        PROGRAMS[pid].classes.forEach(function(c){
-          if (data.open[String(c.classId)] !== undefined) {
-            c.open = data.open[String(c.classId)];
-          }
-        });
-      });
-    })
-    .catch(function(){})
-    .then(function(){
-      cfAddKid();
-      cfAddKid();
+// Match the list to iClassPro: openings, day and time, and drop classes no longer offered
+function applyLive(data) {
+  if (!data || !data.data || !data.data.length || data.totalRecords > data.data.length) return;
+  var live = {};
+  data.data.forEach(function(c){ live[c.id] = c; });
+  Object.keys(PROGRAMS).forEach(function(pid){
+    PROGRAMS[pid].classes = PROGRAMS[pid].classes.filter(function(c){
+      var l = live[c.classId];
+      if (!l) return false;
+      c.open = typeof l.openings === 'number' ? l.openings : null;
+      var t = l.schedule && l.schedule[0];
+      if (t && DAY_ORDER.indexOf(t.dayName) !== -1 && /^\d+:\d+(AM|PM)$/.test(t.startTime) && /^\d+:\d+(AM|PM)$/.test(t.endTime)) {
+        c.day = t.dayName;
+        c.start = toMin(t.startTime);
+        c.end = toMin(t.endTime);
+        c.time = t.startTime + '–' + t.endTime;
+      }
+      return true;
     });
+  });
+}
+
+function init() {
+  // Start the form right away; results pick up live data as soon as it arrives
+  cfAddKid();
+  cfAddKid();
+  fetch('/api/class-openings')
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(applyLive)
+    .catch(function(){});
 }
 
 if (document.readyState === 'loading') {

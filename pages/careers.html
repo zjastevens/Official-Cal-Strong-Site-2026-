@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Application - Mockup</title>
+<title>Careers | California Strong Athletics</title>
 <style>
 :root{--black:#0a0a0a;--dark:#111;--green:#2d8c3c;--green-bright:#3aab4a;--white:#f0f0f0;--gray:#888}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -172,7 +172,7 @@ textarea{min-height:100px;resize:vertical}
 <textarea id="training" name="training"></textarea>
 </div>
 <div class="form-group">
-<label for="experience">Previous work experience (or attach resume):</label>
+<label for="experience">Previous work experience (or email your resume):</label>
 <textarea id="experience" name="experience" placeholder="Company name, dates, role, responsibilities..."></textarea>
 </div>
 <div class="form-group">
@@ -259,16 +259,10 @@ textarea{min-height:100px;resize:vertical}
 </div>
 </div>
 
-<!-- RESUME UPLOAD -->
+<!-- RESUME -->
 <div class="section">
-<h2 class="section-title">Resume Upload</h2>
-<div class="form-group">
-<label for="resume">Upload Your Resume (PDF, DOC, or DOCX)</label>
-<div class="file-upload">
-<input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" onchange="updateFileName(this)">
-<label for="resume" class="file-upload-btn" id="file-label">Click to upload resume</label>
-</div>
-</div>
+<h2 class="section-title">Resume</h2>
+<p>Please email your resume to <a href="mailto:info@californiastrongathletics.com?subject=Resume" style="color:inherit;text-decoration:underline">info@californiastrongathletics.com</a> after you submit this form.</p>
 </div>
 
 <button type="submit" class="btn" id="submitBtn">Submit Application</button>
@@ -280,12 +274,6 @@ textarea{min-height:100px;resize:vertical}
 <script>
 // ── Paste your Apps Script Web App URL here after deploying ──
 var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwc4vLVxjJmMmugvmqqCgUMAu1ne9cLoRlJgRh16bgLr8Cw8y4sgTGO3tnCPGMgh_lm/exec';
-
-function updateFileName(input) {
-  if (input.files && input.files[0]) {
-    document.getElementById('file-label').textContent = input.files[0].name;
-  }
-}
 
 document.getElementById('careersForm').addEventListener('submit', function(e) {
   e.preventDefault();
@@ -305,12 +293,7 @@ document.getElementById('careersForm').addEventListener('submit', function(e) {
 
   var fd = new FormData(this);
   var data = {};
-  fd.forEach(function(val, key) { if (key !== 'resume') data[key] = val; });
-
-  var resumeInput = document.getElementById('resume');
-  if (resumeInput && resumeInput.files && resumeInput.files[0]) {
-    data.resume_filename = resumeInput.files[0].name;
-  }
+  fd.forEach(function(val, key) { data[key] = val; });
 
   fetch(APPS_SCRIPT_URL, {
     method: 'POST',
@@ -323,9 +306,8 @@ document.getElementById('careersForm').addEventListener('submit', function(e) {
       status.style.background = 'rgba(45,140,60,.15)';
       status.style.border = '1px solid rgba(45,140,60,.4)';
       status.style.color = '#3aab4a';
-      status.textContent = '✓ Application submitted! We\'ll be in touch within 3-5 business days. You can also email your resume to info@californiastrongathletics.com.';
+      status.textContent = '✓ Application submitted! We\'ll be in touch within 3-5 business days. Please email your resume to info@californiastrongathletics.com.';
       document.getElementById('careersForm').reset();
-      document.getElementById('file-label').textContent = 'Click to upload resume';
       btn.textContent = 'Application Sent';
     } else {
       throw new Error(res.message || 'Unknown error');
