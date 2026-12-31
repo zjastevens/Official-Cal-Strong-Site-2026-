@@ -254,8 +254,7 @@ class AtlasChatbot {
                     <strong>Rec 3 (Advanced):</strong> $170/month<br>
                     <strong>Tumbling 1 & 2:</strong> $145/month<br>
                     <strong>Tumbling 3:</strong> $170/month<br><br>
-                    💎 <strong>30-Day Money-Back Guarantee!</strong><br>
-                    Try us risk-free - if you're not satisfied in the first 30 days, we'll refund 100%. No questions asked!`,
+                    💎 <strong>Your first class is free!</strong>`,
                 quickReplies: ['Tell me about programs', 'How do I enroll?']
             };
         }
@@ -312,8 +311,8 @@ class AtlasChatbot {
         if (this.matchesKeywords(lowerMessage, ['trial', 'try', 'first class', 'free class'])) {
             return {
                 text: `<strong>🎉 Try Us Out!</strong><br><br>
-                    We offer trial classes so you can experience Cal Strong before committing! Plus, we have a <strong>30-day money-back guarantee</strong> - if you're not satisfied in your first month, we'll refund 100%. No questions asked! 💚<br><br>
-                    <a href="pages/trial-dark.html">Schedule a Trial</a> | <a href="https://app.iclassipro.com/portal/calstrong" target="_blank">Enroll Now</a>`,
+                    Your child's <strong>first class is free</strong>, so you can try Cal Strong before you enroll! 💚<br><br>
+                    <a href="/pages/trial">Schedule a Trial</a> | <a href="https://app.iclassipro.com/portal/calstrong" target="_blank">Enroll Now</a>`,
                 quickReplies: ['How do I enroll?', 'What programs do you offer?']
             };
         }

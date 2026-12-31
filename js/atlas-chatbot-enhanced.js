@@ -113,11 +113,11 @@
     
     // Trial/refund questions
     if(/trial|try|free class|test|first.*class/i.test(q)){
-      return"We don't offer trial classes, and here's why: building skills takes time! You can't judge if your child loves gymnastics from one 45-minute class.<br><br>Instead, we offer a <strong>30-day conditional trial with tuition refund</strong>. Enroll, attend all available classes for 30 days (4-5 classes), and if it's not the right fit, cancel and get your tuition back. You're only out the $75 insurance fee.<br><br>This gives your child a real chance to discover if they love gymnastics!";
+      return"Yes! Your child's <strong>first class is free</strong> in Kindergym, Rec, and Tumbling (not team programs).<br><br>There is no commitment. Book on our <a href='/pages/trial'>free trial page</a>, call <a href='tel:925-826-5690'>(925) 826-5690</a>, or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a>, and we'll match your child with the right class.<br><br>Tuition and the $75 annual fee are only due if you enroll.";
     }
     
     if(/refund|money.*back|cancel|don.*like|hate/i.test(q)){
-      return"Our 30-day conditional trial means: attend all available classes for 30 days, and if it's not the right fit, you can cancel and get your <strong>tuition refunded</strong>. The $75 annual insurance fee is non-refundable.<br><br>Building skills and comfort takes time - one class isn't enough to know! Give it the full 30 days with consistent attendance. To cancel, go to the portal or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a> <strong>before the end of the month</strong>.";
+      return"Your child's <strong>first class is free</strong>, so you can try us before you enroll.<br><br>Enrollment starts an <strong>active month-to-month membership</strong> that continues until you submit written cancellation before the first of the month. The $75 annual fee is non-refundable. To cancel, use the portal or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a>.";
     }
     
     // Enrollment questions

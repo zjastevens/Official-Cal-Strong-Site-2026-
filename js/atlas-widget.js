@@ -348,9 +348,9 @@
       return "<strong>Class hours:</strong><br>Mon–Fri: 3:30–9:00 PM<br>Saturday: 8:00 AM–1:30 PM<br><br><strong>Management office:</strong> Mon–Fri 1:00–3:00 PM<br><br>Full class schedule and openings: <a href='https://portal.iclasspro.com/csagymnastics' target='_blank'>parent portal</a>. Special events — Open Gym (1st Friday), Parents Night Out (3rd Friday), Tumbling Clinic (last Friday) — register online before arriving.";
     }
 
-    // Trial / assessment (must come before the general programs check)
+    // Free trial class (must come before the general programs check)
     if (/trial|assessment|free class|try.*class|test.*class/i.test(q)) {
-      return "We offer a <strong>free 20-minute assessment</strong> — not a trial class. Here's the difference:<br><br>Our coaches use the assessment to watch your child move, ask a few questions, and confirm the right class and level before you enroll. It sets your child up for success from day one instead of guessing.<br><br>To schedule your free assessment, email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a> or call <a href='tel:925-826-5690'>(925) 826-5690</a>.";
+      return "Yes! Your child's <strong>first class is free</strong> in Kindergym, Rec, and Tumbling (not team programs).<br><br>There is no commitment. Book on our <a href='/pages/trial'>free trial page</a>, call <a href='tel:925-826-5690'>(925) 826-5690</a>, or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a>, and we'll match your child with the right class.<br><br>Tuition and the $75 annual fee are only due if you enroll.";
     }
 
     // Programs overview
@@ -399,14 +399,9 @@
       return "<strong>Membership tiers:</strong><br><br><strong>Kickoff</strong> — Base tuition, 1 class/week, 1 bonus class/month<br><strong>Platinum</strong> — +$40/month: 2 classes/week, 2 bonus classes/month, priority enrollment, quarterly evaluations<br><strong>Ultimate</strong> — $199–$225/month: 3 classes/week, 2 bonus classes/month<br><br>Bonus classes may be booked up to 7 days in advance, don't roll over, and must be requested by emailing <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a>.";
     }
 
-    // 30-day conditional (enrollment protection — distinct from the free assessment)
-    if (/30.day|conditional|refund.*policy|tuition.*back/i.test(q)) {
-      return "Once enrolled, Cal Strong offers a <strong>30-Day Conditional Trial</strong> for Rec, Tumbling, and Kindergym (not team programs).<br><br>Enrollment starts an active month-to-month membership that <strong>continues automatically</strong> until you submit written cancellation. During the first 30 days, the athlete must attend every scheduled class (up to 4 classes). If it's not the right fit after those classes, you can request a tuition refund. Missing a class or continuing beyond 4 classes ends refund eligibility.<br><br>To cancel or request a refund, email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a> before the first of the month.";
-    }
-
     // Refund / cancel
-    if (/refund|money.*back/i.test(q)) {
-      return "Tuition refunds are available through our <strong>30-Day Conditional Trial</strong> — attend every scheduled class in the first 30 days (up to 4 classes), and if it's not the right fit, request a refund. The $75 annual fee is non-refundable.<br><br>Important: enrollment starts an <strong>active month-to-month membership</strong> that continues until you submit written cancellation before the first of the month. To cancel, use the portal or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a>.";
+    if (/refund|money.*back|tuition.*back|30.day|conditional/i.test(q)) {
+      return "Your child's <strong>first class is free</strong>, so you can try us before you enroll.<br><br>Enrollment starts an <strong>active month-to-month membership</strong> that continues until you submit written cancellation before the first of the month. The $75 annual fee is non-refundable. To cancel, use the portal or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a>.";
     }
     if (/cancel|quit|drop|stop/i.test(q)) {
       return "To cancel, submit written notice through the <a href='https://portal.iclasspro.com/csagymnastics' target='_blank'>parent portal</a> or email <a href='mailto:info@californiastrongathletics.com'>info@californiastrongathletics.com</a> <strong>before the first day of the month</strong>.<br><br>Notices received on or after the 1st extend the drop period. Competitive team deposits follow a separate policy — ask us for details.";
